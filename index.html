@@ -94,6 +94,24 @@
 @keyframes pf-cloud{from{transform:translateX(-15px)}to{transform:translateX(22px)}}
 @media(max-width:400px){.pocket-farm[data-screen="title"] .heading{left:10px;right:10px}.pocket-farm .landing-subtitle{max-width:260px}.pocket-farm .landing-copy{top:34%}}
 @media(prefers-reduced-motion:reduce){.pocket-farm .cloud{animation:none}.pocket-farm .screen-fade{transition:none}}
+
+/* 引导和心愿位于场景外，窄屏也不会盖住触控区域。 */
+.pocket-farm .journey{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:9px;border:1px solid #b9c99f;background:#e4edcf;border-radius:8px;font-size:13px}
+.pocket-farm .journey-copy{flex:1;min-width:0}
+.pocket-farm .journey-title{font-size:11px;color:#597047;font-weight:700}
+.pocket-farm .journey button{flex:0 0 auto;font-size:11px;padding:6px 8px}
+.pocket-farm .wish{margin-bottom:9px;padding:8px 12px;background:#fff8df;border:1px solid #d7c795;border-radius:8px;font-size:12px}
+.pocket-farm .wish summary{cursor:pointer;min-height:36px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+.pocket-farm .wish .furniture-icon{width:28px;height:28px;margin-right:6px}
+.pocket-farm .wish-actions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.pocket-farm .wish-actions button{font-size:12px}
+.pocket-farm .shop-card button[data-wish]{font-size:12px;background:#e9efd8}
+.pocket-farm .sale-feedback{font-weight:700;color:#385f3b;background:#e3efcd;padding:9px 12px;border-radius:7px;margin-top:8px}
+.pocket-farm .coin-pop{animation:pf-coins .7s ease-out}
+.pocket-farm .sale-pop{animation:pf-sale .7s ease-out}
+@keyframes pf-coins{40%{color:#286f36;background:#f4dd88;box-shadow:0 0 0 5px #f4dd88}}
+@keyframes pf-sale{from{transform:translateY(4px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.pocket-farm .coin-pop,.pocket-farm .sale-pop{animation:none}}
 </style>
 </head>
 <body>
@@ -145,6 +163,14 @@
     <p class="landing-note">Your little farm, saved in this browser. No account. No cross-device sync.</p>
   </section>
   <div data-ui="game-screen" hidden inert>
+  <section class="journey" data-ui="tutorial" aria-label="Farm guide" hidden>
+    <div class="journey-copy"><p class="journey-title" data-ui="tutorial-title"></p><p data-ui="tutorial-text" role="status" aria-live="polite"></p></div>
+    <button type="button" data-action="skip-guide">Skip guide</button>
+  </section>
+  <details class="wish" data-ui="wish" hidden open><summary data-ui="wish-summary"></summary>
+    <p data-ui="wish-text"></p><progress data-ui="wish-progress" value="0" max="1" aria-label="Furniture savings"></progress>
+    <div class="wish-actions"><button type="button" data-action="change-wish">Choose at Market</button><button type="button" data-action="cancel-wish">Cancel goal</button></div>
+  </details>
   <div class="scene" data-ui="scene-wrap">
     <canvas tabindex="0" aria-label="Farm scene. Focus here, move with WASD or arrow keys, and press E to interact.">Your browser needs Canvas to play Pocket Farm.</canvas>
     <div class="hud">
@@ -182,6 +208,7 @@
   <p class="save-status" data-ui="save-status" role="status"></p><section class="load-error" data-ui="load-error" hidden><p>The saved game could not be read. The old save has been kept and automatic saving is blocked. Restart to replace it, or fix the browser storage and reload.</p><button type="button" data-action="reset-save">Reset saved game</button></section>
   <div class="footer">
     <div class="goal"><span data-ui="goal-text"></span><progress data-ui="progress" value="0" max="200" aria-label="Sales goal"></progress></div>
+    <button type="button" data-action="game-help">Help</button>
     <button type="button" data-action="return-title">Back to title</button>
     <button type="button" data-action="restart">New Game</button>
   </div>
@@ -191,14 +218,14 @@
     <h2 id="pf-facility-title" data-ui="facility-title"></h2>
     <p data-ui="facility-description"></p>
     <div class="tabs" data-ui="market-tabs" hidden><button type="button" data-action="sell-tab">Sell crops</button><button type="button" data-action="buy-tab">Buy furniture</button></div>
-    <p data-ui="panel-message" role="status" aria-live="polite"></p>
+    <p data-ui="panel-message" role="status" aria-live="polite"></p><p class="sale-feedback" data-ui="sale-feedback" role="status" aria-live="polite" hidden></p>
     <div class="cards" data-ui="cards"></div>
     <div data-ui="shop-area" hidden><p>Keep 5 coins for planting. Furniture goes into your Furniture bag, not straight into the room.</p><div class="shop" data-ui="shop"></div></div>
     <div data-ui="bag-summary"></div>
     <div class="dialog-actions"><button type="button" data-action="close-facility" autofocus>Back to farm</button></div>
   </dialog>
   <dialog data-ui="restart-dialog" aria-labelledby="pf-restart-title">
-    <h2 id="pf-restart-title">A fresh start?</h2><p>This permanently resets coins, crops, crop Storage, furniture bag, room layout, plots, sales and your farmer.</p>
+    <h2 id="pf-restart-title">A fresh start?</h2><p>This permanently resets coins, crops, crop Storage, furniture bag, room layout, plots, sales, guide progress, furniture wish and your farmer.</p>
     <div class="dialog-actions"><button type="button" data-action="cancel-restart" autofocus>Keep farming</button><button type="button" class="primary" data-action="confirm-restart">Yes, restart</button></div>
   </dialog>
   <dialog data-ui="goal-dialog" aria-labelledby="pf-goal-title">
@@ -215,7 +242,7 @@
       <li>Use coins to unlock plots or Buy furniture at the Market. Keep 5 coins for planting.</li>
       <li>Enter the house at its door. Use Decorate to choose furniture, tap the floor, then confirm. Move or return placed items to the Furniture bag.</li>
     </ul>
-    <div class="dialog-actions"><button type="button" data-action="close-help" autofocus>Back</button></div>
+    <div class="dialog-actions"><button type="button" data-action="close-help" autofocus>Back</button><button type="button" data-action="review-guide">View guide</button></div>
   </dialog>
   <div class="screen-fade" data-ui="screen-fade" aria-hidden="true"></div>
 </main>
@@ -241,7 +268,8 @@ const rocks=[{x:415,y:140,r:11},{x:450,y:620,r:10},{x:880,y:630,r:10}];
 const rectOf=o=>({x:o.x-o.w/2,y:o.y-o.h/2,w:o.w,h:o.h});
 const farmObjects=[door,...facilities.filter(o=>o.kind!=='home'),...fields];
 const farmColliders=[...[...facilities,...fields].map(o=>({...rectOf(o),id:o.id})),...trees.map((o,i)=>({x:o.x-10,y:o.y-8,w:20,h:16,id:`tree-${i}`})),...rocks.map((o,i)=>({x:o.x-o.r,y:o.y-o.r/2,w:o.r*2,h:o.r,id:`rock-${i}`}))];
-function initialState(){return{coins:CONFIG.initialCoins,sales:0,selected:'wheat',scene:'farm',goalAnnounced:false,storage:{wheat:0,carrot:0},furniture:[],nextFurnitureId:1,plots:fields.map((_,id)=>({unlocked:CONFIG.plotOrder.indexOf(id)<CONFIG.initialPlots,crop:null,readyAt:0}))};}
+function newTutorial(active=true){return{active,skipped:!active,completed:false,reached:false,planted:false,harvested:false,sold:false,bought:false,placed:false};}
+function initialState(){return{coins:CONFIG.initialCoins,sales:0,selected:'wheat',scene:'farm',goalAnnounced:false,tutorial:newTutorial(),wish:null,storage:{wheat:0,carrot:0},furniture:[],nextFurnitureId:1,plots:fields.map((_,id)=>({unlocked:CONFIG.plotOrder.indexOf(id)<CONFIG.initialPlots,crop:null,readyAt:0}))};}
 function initialPlayer(){return{...MAP.spawn,face:'right',moving:false,walkTime:0,seated:null,seatReturn:null};}
 let state=initialState(),player=initialPlayer(),panel=null,marketTab='sell',pendingBuy=null,target=null,lastInteract=-Infinity;
 // 界面状态独立于农场/室内场景，不在首页执行人物或经营动作。
@@ -249,6 +277,9 @@ let screen='title',modalReturn='title',hasProgress=false,saveWarning='';
 let decor={active:false,draft:null,selected:null};
 let view={w:1,h:1,scale:1,x:0,y:0},lastFrame=performance.now(),dirtyPosition=false,loadBlocked=false;
 const SAVE_KEY='pocket-farm-life-v1';
+// 反馈不入存档，永不在动画结束时更改金币、作物或库存。
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let effects=[],saleUntil=0,helpReturn='title';
 const keys=new Set(),touches=new Map(),cropButtons=new Map(),cards=new Map(),shopCards=new Map(),bagButtons=new Map();
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const keyDirections={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
@@ -264,9 +295,9 @@ function colliders(){return state.scene==='home'?roomColliders():farmColliders;}
 function interactionObjects(){return state.scene==='farm'?farmObjects:[exit,...state.furniture.filter(f=>placed(f)&&f.type==='chair').map(f=>{const r=furnitureRect(f);return{id:f.id,kind:'chair',x:r.x+r.w/2,y:r.y+r.h/2,w:r.w,h:r.h};})];}
 function message(text,tone='info'){ui('message').textContent=text;ui('message').dataset.tone=tone;ui('panel-message').textContent=text;}
 function clearInput(){keys.clear();touches.clear();player.moving=false;root.querySelectorAll('[data-dir]').forEach(b=>b.dataset.down='false');}
-function showDialog(n){clearInput();ui(n).showModal();}
-function closeFacility(){panel=null;pendingBuy=null;ui('facility').close();clearInput();canvas.focus({preventScroll:true});}
-function finish(text){message(text);renderUI();saveGame();}
+function showDialog(n){clearFeedback();clearInput();ui(n).showModal();}
+function closeFacility(){clearFeedback();panel=null;pendingBuy=null;ui('facility').close();clearInput();canvas.focus({preventScroll:true});}
+function finish(text){syncTutorial();message(text);renderUI();saveGame();}
 function fail(text){message(text,'error');renderUI();}
 function intersects(x,y,r,radius=CONFIG.radius){const cx=Math.max(r.x,Math.min(x,r.x+r.w)),cy=Math.max(r.y,Math.min(y,r.y+r.h));return(x-cx)**2+(y-cy)**2<radius*radius;}
 function overlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
@@ -299,38 +330,39 @@ function readInput(){let dx=0,dy=0;const active=new Set([...keys].map(k=>keyDire
 function nearestPoint(o){const r=rectOf(o);return{x:Math.max(r.x,Math.min(player.x,r.x+r.w)),y:Math.max(r.y,Math.min(player.y,r.y+r.h))};}
 function canReach(o){const p=nearestPoint(o),distance=Math.hypot(p.x-player.x,p.y-player.y);if(distance>CONFIG.reach)return false;const n=Math.max(1,Math.ceil(distance/3));for(let i=1;i<n;i++){const x=player.x+(p.x-player.x)*i/n,y=player.y+(p.y-player.y)*i/n;if(colliders().some(c=>c.id!==o.id&&intersects(x,y,c,2)))return false;}return true;}
 function selectTarget(){const[fx,fy]=directions[player.face];return interactionObjects().map(o=>{const dx=o.x-player.x,dy=o.y-player.y,p=nearestPoint(o);return{o,dot:(dx*fx+dy*fy)/(Math.hypot(dx,dy)||1),distance:Math.hypot(p.x-player.x,p.y-player.y)};}).filter(c=>c.dot>=.55&&canReach(c.o)).sort((a,b)=>a.distance-b.distance||b.dot-a.dot)[0]?.o||null;}
-function targetText(o){if(player.seated)return'E: Stand up · or move to leave';if(!o)return'Face a nearby object';if(o.kind==='home')return'E: Enter home';if(o.kind==='exit')return'E: Return to farm';if(o.kind==='chair')return'E: Sit on Wooden Chair';if(o.kind==='storage')return'E: Open crop Storage';if(o.kind==='market')return'E: Open Market';const p=state.plots[o.index],s=statusOf(p);return s==='locked'?`E: Unlock plot ${o.index+1} · ${CONFIG.unlockCost} coins`:s==='empty'?`E: Plant ${CROPS[state.selected].name} · ${CROPS[state.selected].cost} coins`:s==='ready'?`E: Harvest ${CROPS[p.crop].name} into Storage`:`E: Inspect ${CROPS[p.crop].name} · ${Math.ceil((p.readyAt-Date.now())/1000)}s`;}
-function switchScene(scene){standUp();state.scene=scene;player={...initialPlayer(),...(scene==='home'?ROOM.spawn:{x:190,y:235}),face:scene==='home'?'up':'down'};target=null;clearInput();resize();finish(scene==='home'?'Welcome home. Use Decorate to arrange your furniture.':'Back on the farm.');}
+function targetText(o){return targetTextDesktop(o).replace(/^E:/,touchMode()?'Interact:':'E:');}
+function targetTextDesktop(o){if(player.seated)return'E: Stand up · or move to leave';if(!o)return'Face a nearby object';if(o.kind==='home')return'E: Enter home';if(o.kind==='exit')return'E: Return to farm';if(o.kind==='chair')return'E: Sit on Wooden Chair';if(o.kind==='storage')return'E: Open crop Storage';if(o.kind==='market')return'E: Open Market';const p=state.plots[o.index],s=statusOf(p);return s==='locked'?`E: Unlock plot ${o.index+1} · ${CONFIG.unlockCost} coins`:s==='empty'?`E: Plant ${CROPS[state.selected].name} · ${CROPS[state.selected].cost} coins`:s==='ready'?`E: Harvest ${CROPS[p.crop].name} into Storage`:`E: Inspect ${CROPS[p.crop].name} · ${Math.ceil((p.readyAt-Date.now())/1000)}s`;}
+function switchScene(scene){clearFeedback();standUp();state.scene=scene;player={...initialPlayer(),...(scene==='home'?ROOM.spawn:{x:190,y:235}),face:scene==='home'?'up':'down'};target=null;clearInput();resize();finish(scene==='home'?'Welcome home. Use Decorate to arrange your furniture.':'Back on the farm.');}
 function standUp(){if(!player.seated)return;const p=player.seatReturn;player.seated=null;player.seatReturn=null;if(p&&canStand(p.x,p.y)){player.x=p.x;player.y=p.y;}else Object.assign(player,state.scene==='home'?ROOM.spawn:MAP.spawn);dirtyPosition=true;}
 function sit(id){const f=state.furniture.find(f=>f.id===id&&placed(f));if(!f)return;const r=furnitureRect(f);player.seatReturn={x:player.x,y:player.y};player.seated=id;player.x=r.x+r.w/2;player.y=r.y+r.h/2+8;player.face='down';clearInput();message('A quiet moment. Press E or move to stand up.');saveGame();}
 function interact(){if(paused())return;const now=performance.now();if(now-lastInteract<CONFIG.interactionDelay)return;lastInteract=now;if(player.seated){standUp();saveGame();return;}target=selectTarget();if(!target)return message('Move closer and face an object.');if(target.kind==='home')return switchScene('home');if(target.kind==='exit')return switchScene('farm');if(target.kind==='chair')return sit(target.id);if(target.kind!=='plot')return openFacility(target);const p=state.plots[target.index],s=statusOf(p);if(s==='locked')unlock(target.index);else if(s==='empty')sow(target.index);else if(s==='ready')harvest(target.index);else message(`${CROPS[p.crop].name}: ${Math.ceil((p.readyAt-Date.now())/1000)}s left. No coins spent.`);}
-function sow(id){if(screen!=='game')return;const p=state.plots[id],c=CROPS[state.selected];if(statusOf(p)!=='empty')return;if(state.coins<c.cost)return fail(`Not enough coins. ${c.name} costs ${c.cost}.`);state.coins-=c.cost;p.crop=state.selected;p.readyAt=Date.now()+c.growSeconds*1000;finish(`${c.name} planted!`);}
-function harvest(id){if(screen!=='game')return;const p=state.plots[id];if(statusOf(p)!=='ready')return;const c=p.crop;p.crop=null;p.readyAt=0;state.storage[c]++;finish(`${CROPS[c].name} harvested! Added to crop Storage.`);}
+function sow(id){if(screen!=='game')return;const p=state.plots[id],c=CROPS[state.selected];if(statusOf(p)!=='empty')return;if(state.coins<c.cost)return fail(`Not enough coins. ${c.name} costs ${c.cost}.`);state.coins-=c.cost;p.crop=state.selected;p.readyAt=Date.now()+c.growSeconds*1000;if(state.selected==='wheat')guideEvent('planted');addEffect('sow',fields[id],`−${c.cost} coins`,state.selected);finish(`${c.name} planted!`);}
+function harvest(id){if(screen!=='game')return;const p=state.plots[id];if(statusOf(p)!=='ready')return;const c=p.crop;p.crop=null;p.readyAt=0;state.storage[c]++;if(c==='wheat')guideEvent('harvested');addEffect('harvest',fields[id],`+1 ${CROPS[c].name}`,c);finish(`${CROPS[c].name} harvested! Added to crop Storage.`);}
 function unlock(id){if(screen!=='game')return;const p=state.plots[id];if(p.unlocked)return;if(id!==nextLocked())return fail(`Unlock plot ${nextLocked()+1} first.`);if(state.coins-CONFIG.unlockCost<CONFIG.reserve)return fail('Keep 5 coins for planting.');state.coins-=CONFIG.unlockCost;p.unlocked=true;finish(`Plot ${id+1} unlocked!`);}
 function atMarket(){return screen==='game'&&state.scene==='farm'&&panel==='market'&&ui('facility').open&&canReach(facilities[2]);}
-function sell(id,quantity){if(!atMarket()||marketTab!=='sell')return;const n=quantity==='all'?state.storage[id]:1;if(n<=0||state.storage[id]<n)return fail('No stock.');state.storage[id]-=n;const revenue=n*CROPS[id].sell;state.coins+=revenue;state.sales+=revenue;const reached=!state.goalAnnounced&&state.sales>=CONFIG.salesGoal;if(reached)state.goalAnnounced=true;finish(`Sold ${n} ${CROPS[id].name}! +${revenue} coins.`);if(reached){closeFacility();ui('goal-description').textContent=`You reached ${CONFIG.salesGoal} in crop sales. Keep growing and decorating!`;showDialog('goal-dialog');}}
+function sell(id,quantity){if(!atMarket()||marketTab!=='sell')return;const n=quantity==='all'?state.storage[id]:1;if(n<=0||state.storage[id]<n)return fail('No stock.');state.storage[id]-=n;const revenue=n*CROPS[id].sell;state.coins+=revenue;state.sales+=revenue;guideEvent('sold');saleFeedback(`Sold ${n} ${CROPS[id].name} · +${revenue} coins`);const reached=!state.goalAnnounced&&state.sales>=CONFIG.salesGoal;if(reached)state.goalAnnounced=true;finish(`Sold ${n} ${CROPS[id].name}! +${revenue} coins.`);if(reached){closeFacility();ui('goal-description').textContent=`You reached ${CONFIG.salesGoal} in crop sales. Keep growing and decorating!`;showDialog('goal-dialog');}}
 function claimStarterFunds(){if(paused()||!canClaim())return;state.coins=5;finish('Starter funds: balance restored to 5 coins.');}
 function openFacility(o){if(!canReach(o))return;panel=o.kind;marketTab='sell';ui('facility-title').textContent=o.kind==='market'?'Market':'Crop Storage';ui('facility-description').textContent=o.kind==='market'?'Sell your harvest or buy something for your home.':'Harvests arrive here immediately. Furniture is kept in a separate bag.';ui('panel-message').textContent='';renderPanels();showDialog('facility');}
 // 购买只在第二次确认后扣款；每件家具在购买时就获得永久实例 ID。
 function requestBuy(type){if(!atMarket()||marketTab!=='buy')return;const f=FURNITURE[type];if(state.coins-f.price<5)return fail('Keep 5 coins for planting.');pendingBuy=type;ui('buy-description').textContent=`Buy ${f.name} for ${f.price} coins? Size: ${f.w} × ${f.h}. It will go into your Furniture bag. Keep 5 coins for planting.`;showDialog('buy-dialog');}
-function confirmBuy(){const type=pendingBuy;pendingBuy=null;if(!type||!ui('buy-dialog').open)return;ui('buy-dialog').close();if(!atMarket()||marketTab!=='buy')return;const f=FURNITURE[type];if(state.coins-f.price<5)return fail('Keep 5 coins for planting.');state.coins-=f.price;state.furniture.push({id:`f-${state.nextFurnitureId++}`,type,gx:null,gy:null});finish(`${f.name} purchased. Added to Furniture bag.`);}
-function beginDecorating(){if(state.scene!=='home'||root.querySelector('dialog[open]'))return;standUp();clearInput();decor={active:true,draft:null,selected:null};resize();renderUI();}
+function confirmBuy(){const type=pendingBuy;pendingBuy=null;if(!type||!ui('buy-dialog').open)return;ui('buy-dialog').close();if(!atMarket()||marketTab!=='buy')return;const f=FURNITURE[type];if(state.coins-f.price<5)return fail('Keep 5 coins for planting.');state.coins-=f.price;state.furniture.push({id:`f-${state.nextFurnitureId++}`,type,gx:null,gy:null});if(type==='plant')guideEvent('bought');if(state.wish?.type===type&&!state.wish.completed)state.wish.completed=true;finish(`${f.name} purchased. Added to Furniture bag.`);}
+function beginDecorating(){if(state.scene!=='home'||root.querySelector('dialog[open]'))return;clearFeedback();standUp();clearInput();decor={active:true,draft:null,selected:null};resize();renderUI();}
 function chooseFurniture(type){if(!decor.active)return;const f=state.furniture.find(f=>f.type===type&&!placed(f));if(!f)return;decor.draft={id:f.id,mode:'new',gx:null,gy:null};decor.selected=null;renderDecor();}
 function beginMove(){const f=state.furniture.find(f=>f.id===decor.selected&&placed(f));if(!decor.active||decor.draft||!f)return;decor.draft={id:f.id,mode:'move',gx:f.gx,gy:f.gy};renderDecor();}
 function draftError(){const d=decor.draft;if(!d)return'Choose an owned item or select placed furniture.';const f=state.furniture.find(f=>f.id===d.id);if(!f||(d.mode==='new'&&placed(f))||(d.mode==='move'&&!placed(f)))return'Item is no longer available.';if(d.gx===null||d.gy===null)return'Tap the floor to choose a position.';const items=state.furniture.map(i=>i.id===d.id?{...i,gx:d.gx,gy:d.gy}:i);const error=layoutError(items);if(error)return error;if(!pathToDoor(player.x,player.y,items))return'Keep a clear path from your farmer to the door.';return'';}
-function confirmPlacement(){if(!decor.active||!decor.draft)return;const error=draftError();if(error)return fail(error);const d=decor.draft,f=state.furniture.find(f=>f.id===d.id);f.gx=d.gx;f.gy=d.gy;decor.selected=f.id;decor.draft=null;finish(`${FURNITURE[f.type].name} placed.`);}
+function confirmPlacement(){if(!decor.active||!decor.draft)return;const error=draftError();if(error)return fail(error);const d=decor.draft,f=state.furniture.find(f=>f.id===d.id);f.gx=d.gx;f.gy=d.gy;decor.selected=f.id;decor.draft=null;if(f.type==='plant')guideEvent('placed');finish(`${FURNITURE[f.type].name} placed.`);}
 function cancelDraft(){if(!decor.active)return;const d=decor.draft;decor.draft=null;decor.selected=d?.mode==='move'?d.id:null;renderDecor();}
 function returnFurniture(){if(!decor.active||decor.draft)return;const f=state.furniture.find(f=>f.id===decor.selected&&placed(f));if(!f)return;f.gx=null;f.gy=null;decor.selected=null;finish(`${FURNITURE[f.type].name} returned to Furniture bag.`);}
-function endDecorating(){decor={active:false,draft:null,selected:null};clearInput();resize();renderUI();saveGame();canvas.focus({preventScroll:true});}
+function endDecorating(){clearFeedback();decor={active:false,draft:null,selected:null};clearInput();resize();renderUI();saveGame();canvas.focus({preventScroll:true});}
 function floorTap(clientX,clientY){if(!decor.active)return;const b=canvas.getBoundingClientRect(),x=(clientX-b.left)/view.scale+view.x,y=((clientY-b.top)/view.scale+view.y-MAP.offsetY)/MAP.projection;const gx=Math.floor((x-ROOM.x)/40),gy=Math.floor((y-ROOM.y)/40);if(decor.draft){decor.draft.gx=gx;decor.draft.gy=gy;}else{const hit=state.furniture.filter(placed).sort((a,b)=>Number(FURNITURE[a.type].solid)-Number(FURNITURE[b.type].solid)||a.gy-b.gy).reverse().find(f=>{const r=furnitureRect(f);return x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h;});decor.selected=hit?.id||null;}renderDecor();}
 // 商店原创矢量图标，无外部图片。
 const ICONS={plant:'<path fill="#668648" d="M22 5h5v20h-5zM10 10h13v8H10zM27 3h12v9H27z"/><path fill="#bc784a" d="M14 25h23l-4 18H18z"/>',rug:'<path fill="#b16d54" d="M4 10h40v30H4z"/><path fill="#e4c67b" d="M9 15h30v20H9z"/><path fill="#7f9a6b" d="M17 19h14v12H17z"/>',chair:'<path fill="#9b6e42" d="M12 5h24v22H12zM9 25h30v8H9zM12 32h5v12h-5zM31 32h5v12h-5z"/><path fill="#c79c64" d="M16 10h16v13H16z"/>',table:'<path fill="#8d633e" d="M8 21h5v23H8zM35 21h5v23h-5z"/><path fill="#b58a55" d="M3 9h42v17H3z"/><path fill="#d4b17a" d="M4 8h40v11H4z"/>',bed:'<path fill="#956b43" d="M5 5h38v39H5z"/><path fill="#dfc99c" d="M9 8h30v31H9z"/><path fill="#fff6d7" d="M12 10h24v9H12z"/><path fill="#799d91" d="M9 23h30v16H9z"/>'};
 const icon=type=>`<svg class="furniture-icon" viewBox="0 0 48 48" aria-hidden="true">${ICONS[type]}</svg>`;
 Object.entries(CROPS).forEach(([id,c])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="seed-title">${c.name}</span>Cost ${c.cost} · ${c.growSeconds}s · Sell ${c.sell}`;b.addEventListener('click',()=>{state.selected=id;renderUI();saveGame();});ui('seeds').append(b);cropButtons.set(id,b);const card=document.createElement('article');card.className='card';card.dataset.crop=id;card.innerHTML=`<h3>${c.name}</h3><p>In stock: <strong data-part="stock"></strong></p><p>Sell price: ${c.sell} coins</p><p>Total value: <strong data-part="value"></strong> coins</p><p data-part="status"></p><div class="sell-actions"><button type="button" data-sell="one">Sell 1</button><button type="button" data-sell="all">Sell all</button></div>`;card.querySelector('[data-sell="one"]').addEventListener('click',()=>sell(id,1));card.querySelector('[data-sell="all"]').addEventListener('click',()=>sell(id,'all'));ui('cards').append(card);cards.set(id,card);});
-Object.entries(FURNITURE).forEach(([type,f])=>{const card=document.createElement('article');card.className='shop-card';card.dataset.furniture=type;card.innerHTML=`${icon(type)}<h3>${f.name}</h3><p>${f.price} coins · ${f.w} × ${f.h} tiles</p><p class="shop-reason"></p><button type="button">Buy ${f.name}</button>`;card.querySelector('button').addEventListener('click',()=>requestBuy(type));shopCards.set(type,card);ui('shop').append(card);const b=document.createElement('button');b.type='button';b.dataset.bag=type;b.addEventListener('click',()=>chooseFurniture(type));bagButtons.set(type,b);ui('bag').append(b);});
-function renderPanels(){const buy=panel==='market'&&marketTab==='buy';ui('market-tabs').hidden=panel!=='market';action('sell-tab').setAttribute('aria-pressed',String(!buy));action('buy-tab').setAttribute('aria-pressed',String(buy));ui('cards').hidden=buy;ui('shop-area').hidden=!buy;cards.forEach((card,id)=>{const n=state.storage[id];card.querySelector('[data-part="stock"]').textContent=n;card.querySelector('[data-part="value"]').textContent=n*CROPS[id].sell;card.querySelector('[data-part="status"]').textContent=n?'Ready to sell at the Market.':'No stock';card.querySelector('.sell-actions').hidden=panel!=='market'||buy;card.querySelectorAll('button').forEach(b=>b.disabled=!n);});shopCards.forEach((card,type)=>{const disabled=state.coins-FURNITURE[type].price<5;card.querySelector('button').disabled=disabled;card.querySelector('.shop-reason').textContent=disabled?'Keep 5 coins for planting.':'';});ui('bag-summary').textContent='Furniture bag (unplaced): '+Object.entries(FURNITURE).map(([type,f])=>`${f.name} × ${state.furniture.filter(i=>i.type===type&&!placed(i)).length}`).join(' · ');}
+Object.entries(FURNITURE).forEach(([type,f])=>{const card=document.createElement('article');card.className='shop-card';card.dataset.furniture=type;card.innerHTML=`${icon(type)}<h3>${f.name}</h3><p>${f.price} coins · ${f.w} × ${f.h} tiles</p><p class="shop-reason"></p><button type="button">Buy ${f.name}</button><button type="button" data-wish="${type}">Set as goal</button>`;card.querySelector('button').addEventListener('click',()=>requestBuy(type));card.querySelector('[data-wish]').addEventListener('click',()=>setWish(type));shopCards.set(type,card);ui('shop').append(card);const b=document.createElement('button');b.type='button';b.dataset.bag=type;b.addEventListener('click',()=>chooseFurniture(type));bagButtons.set(type,b);ui('bag').append(b);});
+function renderPanels(){const buy=panel==='market'&&marketTab==='buy';ui('market-tabs').hidden=panel!=='market';action('sell-tab').setAttribute('aria-pressed',String(!buy));action('buy-tab').setAttribute('aria-pressed',String(buy));ui('cards').hidden=buy;ui('shop-area').hidden=!buy;cards.forEach((card,id)=>{const n=state.storage[id];card.querySelector('[data-part="stock"]').textContent=n;card.querySelector('[data-part="value"]').textContent=n*CROPS[id].sell;card.querySelector('[data-part="status"]').textContent=n?'Ready to sell at the Market.':'No stock';card.querySelector('.sell-actions').hidden=panel!=='market'||buy;card.querySelectorAll('button').forEach(b=>b.disabled=!n);});shopCards.forEach((card,type)=>{const disabled=state.coins-FURNITURE[type].price<5;card.querySelector('button').disabled=disabled;card.querySelector('.shop-reason').textContent=disabled?'Keep 5 coins for planting.':'';card.querySelector('[data-wish]').textContent=state.wish?.type===type&&!state.wish.completed?'Current goal':'Set as goal';});ui('bag-summary').textContent='Furniture bag (unplaced): '+Object.entries(FURNITURE).map(([type,f])=>`${f.name} × ${state.furniture.filter(i=>i.type===type&&!placed(i)).length}`).join(' · ');}
 function renderDecor(){const list=ui('placed-list');list.replaceChildren();state.furniture.filter(placed).forEach(item=>{const button=document.createElement('button');button.type='button';button.dataset.placed=item.id;button.textContent=FURNITURE[item.type].name;button.setAttribute('aria-pressed',String(decor.selected===item.id));button.addEventListener('click',()=>{if(!decor.active)return;decor.draft=null;decor.selected=item.id;renderDecor();});list.append(button);});if(!list.children.length)list.textContent='Nothing placed yet.';ui('decorator').hidden=!decor.active;ui('buildbar').hidden=!decor.active;ui('touch-controls').hidden=decor.active;ui('scene-wrap').classList.toggle('decorating',decor.active);const d=decor.draft,f=state.furniture.find(f=>f.id===(d?.id||decor.selected));bagButtons.forEach((b,type)=>{const n=state.furniture.filter(f=>f.type===type&&!placed(f)).length;b.textContent=`${FURNITURE[type].name} × ${n}`;b.disabled=!n;b.setAttribute('aria-pressed',String(d?.mode==='new'&&f?.type===type));});action('confirm-place').hidden=!d;action('confirm-place').disabled=!!draftError();action('cancel-place').hidden=!d;action('move-furniture').hidden=!!d||!f;action('return-furniture').hidden=!!d||!f;ui('selection-info').textContent=d?`${f?FURNITURE[f.type].name:''}: ${draftError()||'Valid position. Confirm to place.'}`:f?`${FURNITURE[f.type].name} selected. Move or return to bag.`:'No furniture selected.';}
-function renderUI(){ui('coins').textContent=state.coins;ui('sales').textContent=state.sales;ui('plots').textContent=`${state.plots.filter(p=>p.unlocked).length} / 9`;ui('stock').textContent=Object.values(state.storage).reduce((a,b)=>a+b,0);ui('scene-name').textContent=state.scene==='home'?'Home':'Farm';ui('seeds').hidden=state.scene==='home';action('decorate').hidden=state.scene!=='home'||decor.active;cropButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===state.selected)));ui('goal-text').textContent=state.sales>=CONFIG.salesGoal?`Goal complete · Crop sales ${state.sales}`:`Crop sales goal: ${state.sales} / ${CONFIG.salesGoal}`;ui('progress').max=CONFIG.salesGoal;ui('progress').value=Math.min(state.sales,CONFIG.salesGoal);ui('funding').hidden=state.coins>=5;action('starter').hidden=!canClaim();ui('funding-text').textContent=hasStock()?'You have crops in Storage. Sell them at the Market.':hasCrops()?'Harvest your crops, then sell them at the Market.':'No crops or crop stock left. Get starter funds to restore your balance to 5.';renderPanels();renderDecor();}
+function renderUI(){ui('coins').textContent=state.coins;ui('sales').textContent=state.sales;ui('plots').textContent=`${state.plots.filter(p=>p.unlocked).length} / 9`;ui('stock').textContent=Object.values(state.storage).reduce((a,b)=>a+b,0);ui('scene-name').textContent=state.scene==='home'?'Home':'Farm';ui('seeds').hidden=state.scene==='home';action('decorate').hidden=state.scene!=='home'||decor.active;cropButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===state.selected)));ui('goal-text').textContent=state.sales>=CONFIG.salesGoal?`Goal complete · Crop sales ${state.sales}`:`Crop sales goal: ${state.sales} / ${CONFIG.salesGoal}`;ui('progress').max=CONFIG.salesGoal;ui('progress').value=Math.min(state.sales,CONFIG.salesGoal);ui('funding').hidden=state.coins>=5;action('starter').hidden=!canClaim();ui('funding-text').textContent=hasStock()?'You have crops in Storage. Sell them at the Market.':hasCrops()?'Harvest your crops, then sell them at the Market.':'No crops or crop stock left. Get starter funds to restore your balance to 5.';renderPanels();renderDecor();renderJourney();renderWish();}
 // 存档严格校验。读取失败时不覆盖原始数据，只有用户确认重开后才解除写入锁。
 const validInt=n=>Number.isSafeInteger(n)&&n>=0;
 function validateSave(data){
@@ -338,12 +370,16 @@ function validateSave(data){
  if(!validInt(s.coins)||!validInt(s.sales)||!Object.hasOwn(CROPS,s.selected)||!['farm','home'].includes(s.scene)||typeof s.goalAnnounced!=='boolean'||!s.storage||!Object.keys(CROPS).every(k=>validInt(s.storage[k]))||!Array.isArray(s.plots)||s.plots.length!==9||!Array.isArray(s.furniture)||!validInt(s.nextFurnitureId)||s.nextFurnitureId<1)throw Error('Invalid state');
  let locked=false;for(const id of CONFIG.plotOrder){const p=s.plots[id];if(!p||typeof p.unlocked!=='boolean'||(p.crop!==null&&!Object.hasOwn(CROPS,p.crop))||!validInt(p.readyAt)||(p.crop!==null&&(!p.unlocked||p.readyAt===0))||(p.crop===null&&p.readyAt!==0))throw Error('Invalid plot');if(!p.unlocked)locked=true;else if(locked)throw Error('Invalid unlock order');}if(s.plots.filter(p=>p.unlocked).length<4)throw Error('Missing initial plots');
  const ids=new Set();let maxId=0;for(const f of s.furniture){if(!f||!/^f-[1-9]\d*$/.test(f.id)||ids.has(f.id)||!Object.hasOwn(FURNITURE,f.type)||!((f.gx===null&&f.gy===null)||(Number.isInteger(f.gx)&&Number.isInteger(f.gy))))throw Error('Invalid furniture');ids.add(f.id);maxId=Math.max(maxId,Number(f.id.slice(2)));}if(s.nextFurnitureId<=maxId||layoutError(s.furniture))throw Error('Invalid layout');
- const clean=initialState();Object.assign(clean,{coins:s.coins,sales:s.sales,selected:s.selected,scene:s.scene,goalAnnounced:s.goalAnnounced,storage:{wheat:s.storage.wheat,carrot:s.storage.carrot},nextFurnitureId:s.nextFurnitureId,plots:s.plots.map(p=>({unlocked:p.unlocked,crop:p.crop,readyAt:p.readyAt})),furniture:s.furniture.map(f=>({id:f.id,type:f.type,gx:f.gx,gy:f.gy}))});return{state:clean,player:data.player};
+ const clean=initialState();Object.assign(clean,{coins:s.coins,sales:s.sales,selected:s.selected,scene:s.scene,goalAnnounced:s.goalAnnounced,storage:{wheat:s.storage.wheat,carrot:s.storage.carrot},nextFurnitureId:s.nextFurnitureId,plots:s.plots.map(p=>({unlocked:p.unlocked,crop:p.crop,readyAt:p.readyAt})),furniture:s.furniture.map(f=>({id:f.id,type:f.type,gx:f.gx,gy:f.gy}))});const base=newTutorial(false),saved=s.tutorial;
+ if(saved&&typeof saved==='object'){for(const k of Object.keys(base))if(typeof saved[k]==='boolean')base[k]=saved[k];}
+ clean.tutorial=base;
+ clean.wish=s.wish&&Object.hasOwn(FURNITURE,s.wish.type)?{type:s.wish.type,completed:s.wish.completed===true,collapsed:s.wish.collapsed===true}:null;
+ return{state:clean,player:data.player};
 }
 function saveStatus(text,error=false){ui('save-status').textContent=text;ui('save-status').dataset.error=String(error);saveWarning=error?text:'';if(screen!=='game')renderTitle();}
 function saveGame(){if(loadBlocked||!hasProgress)return false;try{const p=player.seated&&player.seatReturn?player.seatReturn:player;localStorage.setItem(SAVE_KEY,JSON.stringify({version:1,state,player:{x:p.x,y:p.y,face:player.face}}));dirtyPosition=false;saveStatus('Saved in this browser. No cross-device sync.');return true;}catch(error){saveStatus('当前进度未保存 / Progress not saved. Browser storage is unavailable or full.',true);return false;}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw===null)return'new';const data=validateSave(JSON.parse(raw));state=data.state;player={...initialPlayer(),x:data.player.x,y:data.player.y,face:Object.hasOwn(directions,data.player.face)?data.player.face:'down'};if(!canStand(player.x,player.y)||(state.scene==='home'&&!pathToDoor(player.x,player.y))){Object.assign(player,state.scene==='home'?ROOM.spawn:MAP.spawn);message('Saved position was unsafe. Moved to a safe landing.');}hasProgress=true;saveStatus('Saved game restored in this browser.');return'loaded';}catch(error){loadBlocked=true;ui('load-error').hidden=false;saveStatus('存档读取失败；当前进度未保存 / Saved game could not be read. Old save kept.',true);return'blocked';}}
-function restart(){hasProgress=true;root.querySelectorAll('dialog[open]').forEach(d=>d.close());state=initialState();player=initialPlayer();panel=null;pendingBuy=null;decor={active:false,draft:null,selected:null};target=null;lastInteract=-Infinity;loadBlocked=false;ui('load-error').hidden=true;clearInput();lastFrame=performance.now();resize();finish('Fresh start. Coins, crops, furniture and room layout have been reset.');canvas.focus({preventScroll:true});}
+function restart(){clearFeedback();hasProgress=true;root.querySelectorAll('dialog[open]').forEach(d=>d.close());state=initialState();player=initialPlayer();panel=null;pendingBuy=null;decor={active:false,draft:null,selected:null};target=null;lastInteract=-Infinity;loadBlocked=false;ui('load-error').hidden=true;clearInput();lastFrame=performance.now();resize();finish('Fresh start. Coins, crops, furniture and room layout have been reset.');canvas.focus({preventScroll:true});}
 // 输入边沿触发；失焦、面板、切场景、重开均清空旧输入。
 root.addEventListener('keydown',e=>{if(paused()||e.target.matches('input,textarea,select'))return;if(keyDirections[e.code]){e.preventDefault();if(e.repeat&&!keys.has(e.code))return;keys.add(e.code);}else if(e.code==='KeyE'){e.preventDefault();if(!e.repeat&&!keys.has('KeyE')){keys.add('KeyE');interact();}}});window.addEventListener('keyup',e=>keys.delete(e.code));
 let pointerStart=null;canvas.addEventListener('pointerdown',e=>{canvas.focus({preventScroll:true});pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};});canvas.addEventListener('pointerup',e=>{if(pointerStart?.id===e.pointerId&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)<10)floorTap(e.clientX,e.clientY);pointerStart=null;});canvas.addEventListener('pointercancel',()=>pointerStart=null);
@@ -351,7 +387,7 @@ root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))clearInp
 root.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(paused())return;b.setPointerCapture(e.pointerId);touches.set(e.pointerId,b.dataset.dir);b.dataset.down='true';});const release=e=>{touches.delete(e.pointerId);b.dataset.down=String([...touches.values()].includes(b.dataset.dir));};b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);});
 action('interact').addEventListener('pointerdown',e=>{e.preventDefault();if(e.button!==0)return;action('interact').setPointerCapture(e.pointerId);interact();});action('interact').addEventListener('click',e=>{if(e.detail===0)interact();});
 action('starter').addEventListener('click',claimStarterFunds);action('restart').addEventListener('click',requestNewGame);action('reset-save').addEventListener('click',requestNewGame);action('cancel-restart').addEventListener('click',cancelNewGame);action('confirm-restart').addEventListener('click',confirmNewGame);action('close-facility').addEventListener('click',closeFacility);action('continue').addEventListener('click',()=>{ui('goal-dialog').close();clearInput();canvas.focus({preventScroll:true});});
-action('sell-tab').addEventListener('click',()=>{marketTab='sell';renderPanels();});action('buy-tab').addEventListener('click',()=>{marketTab='buy';renderPanels();});action('cancel-buy').addEventListener('click',()=>{pendingBuy=null;ui('buy-dialog').close();});action('confirm-buy').addEventListener('click',confirmBuy);
+action('sell-tab').addEventListener('click',()=>{clearFeedback();marketTab='sell';renderPanels();});action('buy-tab').addEventListener('click',()=>{clearFeedback();marketTab='buy';renderPanels();});action('cancel-buy').addEventListener('click',()=>{pendingBuy=null;ui('buy-dialog').close();});action('confirm-buy').addEventListener('click',confirmBuy);
 action('decorate').addEventListener('click',beginDecorating);action('confirm-place').addEventListener('click',confirmPlacement);action('cancel-place').addEventListener('click',cancelDraft);action('move-furniture').addEventListener('click',beginMove);action('return-furniture').addEventListener('click',returnFurniture);action('done-decorating').addEventListener('click',endDecorating);
 root.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{clearInput();if(d===ui('facility')&&!d.open)panel=null;if(d===ui('buy-dialog')&&!d.open)pendingBuy=null;}));
 
@@ -366,7 +402,7 @@ function renderTitle(){
 }
 async function switchScreen(destination){
   if(screen==='transition')return;
-  screen='transition';clearInput();ui('screen-fade').classList.add('covered');
+  screen='transition';clearFeedback();clearInput();ui('screen-fade').classList.add('covered');
   await new Promise(resolve=>setTimeout(resolve,145));
   const game=destination==='game';
   ui('game-screen').hidden=!game;ui('game-screen').inert=!game;
@@ -382,12 +418,12 @@ function returnTitle(){if(screen!=='game'||root.querySelector('dialog[open]'))re
 function requestNewGame(){if(!['title','game'].includes(screen))return;modalReturn=screen;screen='confirm';clearInput();showDialog('restart-dialog');}
 function cancelNewGame(){if(screen!=='confirm')return;ui('restart-dialog').close();screen=modalReturn;clearInput();if(screen==='title'){renderTitle();action('new-game').focus({preventScroll:true});}else canvas.focus({preventScroll:true});}
 function confirmNewGame(){if(screen!=='confirm')return;ui('restart-dialog').close();screen=modalReturn;restart();switchScreen('game');}
-function openHelp(){if(screen!=='title')return;screen='help';showDialog('help-dialog');}
-function closeHelp(){ui('help-dialog').close();if(screen==='help')screen='title';clearInput();action('how-to-play').focus({preventScroll:true});}
+function openHelp(){if(!['title','game'].includes(screen))return;helpReturn=screen;screen='help';showDialog('help-dialog');}
+function closeHelp(){ui('help-dialog').close();if(screen==='help')screen=helpReturn;clearInput();if(screen==='game')canvas.focus({preventScroll:true});else action('how-to-play').focus({preventScroll:true});}
 action('enter-game').addEventListener('click',enterGame);
 action('return-title').addEventListener('click',returnTitle);
 action('new-game').addEventListener('click',requestNewGame);
-action('how-to-play').addEventListener('click',openHelp);
+action('how-to-play').addEventListener('click',openHelp);action('game-help').addEventListener('click',openHelp);
 action('close-help').addEventListener('click',closeHelp);
 action('retry-save').addEventListener('click',()=>{if(screen!=='title')return;loadBlocked=false;saveWarning='';ui('load-error').hidden=true;const result=loadGame();if(result==='new'){hasProgress=false;state=initialState();player=initialPlayer();}renderTitle();renderUI();});
 ui('help-dialog').addEventListener('cancel',e=>{e.preventDefault();closeHelp();});
@@ -503,14 +539,88 @@ function draw(now){
   entities=visible.filter(f=>FURNITURE[f.type].solid).map(f=>({y:furnitureRect(f).y+furnitureRect(f).h,draw:()=>drawFurniture(f)}));
  }
  const seat=player.seated&&state.furniture.find(f=>f.id===player.seated),seatRect=seat&&furnitureRect(seat);
- entities.push({y:seatRect?seatRect.y+seatRect.h+.1:player.y,draw:drawFarmer});entities.sort((a,b)=>a.y-b.y).forEach(e=>e.draw());
+ entities.push({y:seatRect?seatRect.y+seatRect.h+.1:player.y,draw:drawFarmer});entities.sort((a,b)=>a.y-b.y).forEach(e=>e.draw());drawGuideHighlight();drawWorldEffects();
  if(state.scene==='home'){
   const selected=state.furniture.find(f=>f.id===(decor.selected||target?.id));if(selected&&placed(selected))furnitureHighlight(selected,'#fff0a3');
   if(decor.draft&&decor.draft.gx!==null){const f=state.furniture.find(f=>f.id===decor.draft.id),preview={...f,gx:decor.draft.gx,gy:decor.draft.gy};ctx.save();ctx.globalAlpha=.6;drawFurniture(preview);ctx.restore();const r=furnitureRect(preview),p=project(r.x,r.y);rect(p.x,p.y,r.w,r.h*MAP.projection,draftError()?'#c5484870':'#4bba6670');furnitureHighlight(preview,draftError()?'#a42d28':'#247643');}
  }
 }
-function frame(time){if(screen!=='game'){lastFrame=time;requestAnimationFrame(frame);return;}const dt=Math.min(.05,Math.max(0,(time-lastFrame)/1000));lastFrame=time;const[dx,dy]=readInput();movePlayer(dt,dx,dy);target=paused()?null:selectTarget();const text=decor.active?(decor.draft?draftError()||'Valid position · confirm to place':'Choose furniture below, or tap an item to edit'):paused()?'Walking paused · close the panel to continue':targetText(target);if(ui('prompt').textContent!==text)ui('prompt').textContent=text;action('interact').disabled=paused()||(!target&&!player.seated);draw(Date.now());requestAnimationFrame(frame);}
+function frame(time){if(screen!=='game'){lastFrame=time;requestAnimationFrame(frame);return;}const dt=Math.min(.05,Math.max(0,(time-lastFrame)/1000));lastFrame=time;const[dx,dy]=readInput();movePlayer(dt,dx,dy);target=paused()?null:selectTarget();const text=decor.active?(decor.draft?draftError()||'Valid position · confirm to place':'Choose furniture below, or tap an item to edit'):paused()?'Walking paused · close the panel to continue':targetText(target);if(ui('prompt').textContent!==text)ui('prompt').textContent=text;action('interact').disabled=paused()||(!target&&!player.seated);updateJourney();draw(Date.now());requestAnimationFrame(frame);}
 // 关键操作立即保存；人物位置最多每三秒保存一次，不在每帧写入。
+// 引导记录真实操作事件；已有资源也能承接后续步骤，不发放任何奖励。
+function touchMode(){return matchMedia('(pointer: coarse)').matches||matchMedia('(max-width:700px)').matches;}
+function guideEvent(event){const t=state.tutorial;t[event]=true;if(event==='planted')t.reached=true;if(event==='harvested'){t.planted=true;t.reached=true;}}
+function syncTutorial(){
+ const t=state.tutorial;
+ if(state.plots.some(p=>p.crop==='wheat')){t.reached=true;t.planted=true;}
+ if(state.storage.wheat>0){t.reached=true;t.planted=true;t.harvested=true;}
+ if(state.sales>0){t.reached=true;t.planted=true;t.harvested=true;t.sold=true;}
+ if(state.furniture.some(f=>f.type==='plant'))t.bought=true;
+ if(state.furniture.some(f=>f.type==='plant'&&placed(f)))t.placed=true;
+ if(t.active&&t.placed){t.active=false;t.completed=true;t.skipped=false;}
+}
+function fieldForGuide(preferWheat=false){let id=state.plots.findIndex(p=>p.crop&&(preferWheat?p.crop==='wheat':statusOf(p)==='ready'));if(id<0)id=state.plots.findIndex(p=>p.crop);if(id<0)id=state.plots.findIndex(p=>p.unlocked&&!p.crop);return id<0?null:fields[id];}
+function earningGuide(prefix){
+ if(state.scene==='home')return{text:prefix+' Leave through the door to earn more.',target:exit.id};
+ if(hasStock())return{text:prefix+' Walk to Market → Sell crops.',target:'market'};
+ const o=fieldForGuide();if(o&&state.plots[o.index].crop)return{text:prefix+' Harvest your crops when ready, then sell at Market.',target:o.id};
+ return{text:prefix+(state.coins<5?' Use Get starter funds below, then grow and sell Wheat.':' Choose Wheat, plant, harvest and sell to earn more.'),target:o?.id};
+}
+function guidePlan(){
+ const t=state.tutorial,key=touchMode()?'tap Interact':'press E',walk=touchMode()?'Hold a direction button':'Use WASD / arrows';
+ if(!t.active)return null;
+ if(t.bought){if(!state.furniture.some(f=>f.type==='plant'))return{step:5,...earningGuide('Buy a Small Plant at Market to continue.')};return{step:6,text:state.scene==='home'?'Use Decorate → Small Plant, tap the floor, then Confirm place. Only a placed plant completes the guide.':`Walk to your house door and ${key}. Then Decorate and place your Small Plant.`,target:state.scene==='home'?null:door.id};}
+ if(t.sold){if(state.coins<20)return{step:5,...earningGuide(`Small Plant needs 20 coins including the planting reserve. Earn ${20-state.coins} more.`)};return{step:5,text:state.scene==='home'?`Leave home, then visit Market → Buy furniture → Small Plant (15 coins).`:'At Market choose Buy furniture → Small Plant → confirm. Keep 5 coins for planting.',target:state.scene==='home'?exit.id:'market'};}
+ if(t.harvested){if(hasStock())return{step:4,text:state.scene==='home'?'Leave home, then sell your stored crops at Market.':'Walk to Market → Sell crops. Choose Sell 1 or Sell all to earn coins.',target:state.scene==='home'?exit.id:'market'};return{step:4,...earningGuide('No crops in Storage now. Grow another crop, harvest, then sell.')};}
+ if(t.planted){const wheat=state.plots.findIndex(p=>p.crop==='wheat');if(wheat>=0){const p=state.plots[wheat];return{step:3,text:state.scene==='home'?'Return to the farm to tend your Wheat.':statusOf(p)==='ready'?`Face your Wheat and ${key} to harvest into Storage. No coins yet.`:'Wait for Wheat to mature. Then harvest into Storage; selling is a separate action.',target:state.scene==='home'?exit.id:fields[wheat].id};}return{step:3,...earningGuide('Grow Wheat again and harvest it into Storage.')};}
+ if(state.scene==='home')return{step:t.reached?2:1,text:'Leave through the door to start growing Wheat.',target:exit.id};
+ const empty=state.plots.findIndex(p=>p.unlocked&&!p.crop);
+ if(empty<0||state.coins<5)return{step:t.reached?2:1,...earningGuide('Make room and keep 5 coins for Wheat.')};
+ return{step:t.reached?2:1,text:t.reached?`Choose Wheat in the seed controls. Face the highlighted plot and ${key} to plant (5 coins).`:`${walk} to the highlighted empty plot. Face it to see the interaction prompt.`,target:fields[empty].id};
+}
+let lastJourneyText='';
+function renderJourney(){const plan=guidePlan();ui('tutorial').hidden=!plan;if(!plan)return;ui('tutorial-title').textContent=`FIRST FARM · ${plan.step} / 6`;if(lastJourneyText!==plan.text){ui('tutorial-text').textContent=plan.text;lastJourneyText=plan.text;}}
+function updateJourney(){
+ const t=state.tutorial;if(!t.active)return;
+ if(!t.reached&&state.scene==='farm'&&target?.kind==='plot'&&statusOf(state.plots[target.index])==='empty'){t.reached=true;saveGame();}
+ renderJourney();
+}
+action('skip-guide').addEventListener('click',()=>{state.tutorial.active=false;state.tutorial.skipped=true;finish('Guide skipped. Keep farming at your own pace. View it again from Help.');});
+action('review-guide').addEventListener('click',()=>{closeHelp();state.tutorial.active=true;state.tutorial.skipped=false;syncTutorial();renderUI();saveGame();if(screen==='title')enterGame();message(state.tutorial.completed?'You already placed a Small Plant. Guide complete — keep growing and decorating!':'Guide resumed from your current farm.');});
+function setWish(type){if(!atMarket()||marketTab!=='buy')return;state.wish={type,completed:false,collapsed:true};renderWish();renderPanels();saveGame();}
+function wishNumbers(){if(!state.wish)return null;const f=FURNITURE[state.wish.type],threshold=f.price+CONFIG.reserve;return{f,threshold,missing:Math.max(0,threshold-state.coins)};}
+function renderWish(){
+ const w=state.wish;ui('wish').hidden=!w;if(!w)return;const{f,threshold,missing}=wishNumbers();
+ const summary=`${icon(w.type)}${f.name} · ${w.completed?'Wish complete':missing?missing+' coins to go':'Ready to buy'}`;
+ if(ui('wish-summary').innerHTML!==summary)ui('wish-summary').innerHTML=summary;
+ ui('wish-text').textContent=w.completed?`${f.name} purchased! Choose a new wish at Market.`:`${f.name} costs ${f.price}. Keep 5 for planting. ${missing?'Earn '+missing+' more.':'Ready to buy at Market.'} Current coins: ${state.coins}.`;
+ ui('wish-progress').max=threshold;ui('wish-progress').value=w.completed?threshold:Math.min(state.coins,threshold);
+ ui('wish').open=!w.collapsed;action('change-wish').textContent=w.completed?'Choose a new wish':'Choose at Market';
+}
+ui('wish').addEventListener('toggle',()=>{if(!state.wish||screen!=='game')return;const collapsed=!ui('wish').open;if(collapsed!==state.wish.collapsed){state.wish.collapsed=collapsed;saveGame();}});
+action('cancel-wish').addEventListener('click',()=>{state.wish=null;renderWish();renderPanels();saveGame();});
+action('change-wish').addEventListener('click',()=>{if(state.scene==='farm'&&canReach(facilities[2])){openFacility(facilities[2]);marketTab='buy';renderPanels();}else message('Walk to Market, open Buy furniture, and choose Set as goal.');});
+function clearFeedback(){effects=[];saleUntil=0;ui('sale-feedback').hidden=true;ui('sale-feedback').textContent='';ui('coins').classList.remove('coin-pop');}
+function addEffect(kind,o,text,crop){if(state.scene!=='farm')return;effects.push({kind,x:o.x,y:o.y,text,crop,start:performance.now()});effects=effects.slice(-5);}
+function pulseCoins(){const el=ui('coins');el.classList.remove('coin-pop');void el.offsetWidth;el.classList.add('coin-pop');}
+function saleFeedback(text){ui('sale-feedback').textContent=text;ui('sale-feedback').hidden=false;ui('sale-feedback').classList.remove('sale-pop');void ui('sale-feedback').offsetWidth;ui('sale-feedback').classList.add('sale-pop');saleUntil=performance.now()+950;pulseCoins();}
+function drawGuideHighlight(){
+ const plan=guidePlan();if(!plan?.target||screen!=='game')return;
+ const o=interactionObjects().find(o=>o.id===plan.target);if(!o)return;
+ const r=rectOf(o),p=project(r.x,r.y);ctx.save();ctx.strokeStyle='#fff0a3';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.globalAlpha=reducedMotion.matches?1:.7+.3*Math.sin(performance.now()/450);ctx.strokeRect(p.x-6,p.y-6,r.w+12,r.h*MAP.projection+12);ctx.restore();
+}
+function drawWorldEffects(){
+ const now=performance.now();effects=effects.filter(e=>now-e.start<850);
+ for(const e of effects){const t=(now-e.start)/850,p=project(e.x,e.y);ctx.save();ctx.globalAlpha=1-Math.max(0,(t-.65)/.35);
+  if(e.kind==='sow'&&!reducedMotion.matches){ctx.strokeStyle='#e8dc94';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,10+26*t,5+13*t,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++)rect(p.x-10+i*10,p.y-10-14*Math.sin(t*Math.PI),3,3,'#f4df88');}
+  ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=3;ctx.strokeStyle='#fff8dd';ctx.fillStyle=e.kind==='sow'?'#8d422e':'#2f6138';const y=p.y-50-(reducedMotion.matches?0:t*15);ctx.strokeText(e.text,p.x,y);ctx.fillText(e.text,p.x,y);ctx.restore();
+ }
+ // 作物图标从收获地点飞向 HTML 库存标识，使用同一画布/摄像机坐标转换。
+ if(!reducedMotion.matches){const c=canvas.getBoundingClientRect(),stock=ui('stock').getBoundingClientRect(),dpr=canvas.width/view.w;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
+  for(const e of effects.filter(e=>e.kind==='harvest')){const t=Math.min(1,(now-e.start)/750),ease=1-(1-t)**2,p=project(e.x,e.y),sx=(p.x-view.x)*view.scale,sy=(p.y-view.y)*view.scale-22,x=sx+(stock.x-c.x+stock.width/2-sx)*ease,y=sy+(stock.y-c.y+stock.height/2-sy)*ease;ctx.globalAlpha=1-t*.8;ctx.save();ctx.translate(x,y);ctx.scale(.55,.55);drawCrop(e.crop,0,0);ctx.restore();}ctx.restore();}
+ if(saleUntil&&now>=saleUntil){ui('sale-feedback').hidden=true;saleUntil=0;}
+}
+
 const loaded=loadGame();renderUI();renderTitle();
 window.setInterval(()=>{if(screen==='game'&&dirtyPosition&&!loadBlocked)saveGame();},3000);
 requestAnimationFrame(frame);
