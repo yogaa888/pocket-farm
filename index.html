@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pocket Farm · Walk & Grow</title>
+<title>Pocket Farm | Free Farming Game Online</title>
+<meta name="description" content="Play Pocket Farm, a free online farming game. Grow crops, sell your harvest, and decorate your home. Play in your browser on desktop or mobile, no download needed.">
+<link rel="canonical" href="https://yogaa888.github.io/pocket-farm/">
 <style>
 /* 样式只影响游戏容器；画面和像素素材均由程序绘制。 */
 .pocket-farm{--ink:#304739;--green:#3e6946;--cream:#fffced;box-sizing:border-box;max-width:1100px;margin:auto;padding:12px;color:var(--ink);background:#f2f0dc;border:1px solid #c8d1b2;border-radius:16px;font:14px/1.5 system-ui,sans-serif;color-scheme:light}
 .pocket-farm *,.pocket-farm *::before,.pocket-farm *::after{box-sizing:border-box}
 .pocket-farm [hidden]{display:none!important}
-.pocket-farm h1,.pocket-farm h2,.pocket-farm p{margin:0}
+.pocket-farm .game-title,.pocket-farm h2,.pocket-farm p{margin:0}
 .pocket-farm button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;padding:8px 12px;border:1px solid #9aaa83;border-radius:8px;color:var(--ink);background:var(--cream)}
 .pocket-farm button:disabled{opacity:.45;cursor:default}
 .pocket-farm button:focus-visible,.pocket-farm canvas:focus-visible{outline:3px solid #235f90;outline-offset:2px}
 .pocket-farm .heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.pocket-farm h1{font:700 clamp(22px,5vw,30px) ui-monospace,monospace;letter-spacing:-1px}
+.pocket-farm .game-title{font:700 clamp(22px,5vw,30px) ui-monospace,monospace;letter-spacing:-1px}
 .pocket-farm .tag{font-size:12px;color:#617253}
 .pocket-farm .scene{position:relative;height:var(--pf-scene-height, min(72svh,740px));min-height:260px;overflow:hidden;border:3px solid #768f60;border-radius:12px;background:#abc884}
 .pocket-farm canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:pan-y}
@@ -75,9 +77,9 @@
 /* 首页是完整场景，标题与按钮保留为普通 HTML；全页仅有一个共享 H1。 */
 .pocket-farm{position:relative}
 .pocket-farm[data-screen="title"] .heading{position:relative;z-index:1;grid-row:2;justify-content:center;text-align:center;margin:0;pointer-events:none}
-.pocket-farm[data-screen="title"] h1{font-size:clamp(34px,min(8.5vw,10svh),80px);color:#31513b;text-shadow:0 3px #fff6ce,3px 0 #fff6ce,-3px 0 #fff6ce;line-height:1.1}
+.pocket-farm[data-screen="title"] .game-title{font-size:clamp(34px,min(8.5vw,10svh),80px);color:#31513b;text-shadow:0 3px #fff6ce,3px 0 #fff6ce,-3px 0 #fff6ce;line-height:1.1}
 .pocket-farm[data-screen="title"] .tag{display:none}
-.pocket-farm .landing{position:relative;display:grid;grid-template-rows:minmax(12px,1fr) auto auto minmax(48px,1.4fr) auto;gap:14px;min-height:min(860px,calc(100svh - 44px));padding:20px;isolation:isolate;border:2px solid #92ae78;border-radius:12px;background:#cee5de}
+.pocket-farm .landing{position:relative;display:grid;grid-template-rows:minmax(12px,1fr) auto auto minmax(48px,1.4fr) auto;gap:14px;min-height:var(--pf-landing-height,min(860px,calc(100svh - 44px)));padding:20px;isolation:isolate;border:2px solid #92ae78;border-radius:12px;background:#cee5de}
 .pocket-farm .landing-art{position:absolute;width:100%;height:100%;inset:0;z-index:0;border-radius:10px;image-rendering:pixelated;pointer-events:none}
 .pocket-farm .landing-copy{position:relative;z-index:1;grid-row:3;display:flex;flex-direction:column;align-items:center;text-align:center}
 .pocket-farm .landing-subtitle{font-size:clamp(13px,2.5vw,19px);font-weight:600;color:#36533e;text-shadow:0 1px #fffbed;margin-bottom:20px}
@@ -94,7 +96,7 @@
 .pocket-farm .guide-list{padding-left:20px;font-size:14px}
 .pocket-farm .guide-list li{margin:10px 0}
 @keyframes pf-cloud{from{transform:translateX(-15px)}to{transform:translateX(22px)}}
-@media(max-width:400px){.pocket-farm .landing{padding:14px;min-height:calc(100svh - 36px)}.pocket-farm .landing-subtitle{max-width:260px}}
+@media(max-width:400px){.pocket-farm .landing{padding:14px;min-height:var(--pf-landing-height,calc(100svh - 36px))}.pocket-farm .landing-subtitle{max-width:260px}}
 @media(prefers-reduced-motion:reduce){.pocket-farm .cloud{animation:none}.pocket-farm .screen-fade{transition:none}}
 
 /* 引导和心愿位于场景外，窄屏也不会盖住触控区域。 */
@@ -125,7 +127,7 @@
 .pocket-farm .buildbar{bottom:max(10px,env(safe-area-inset-bottom))}
 @media(max-height:540px) and (min-width:600px){
  .pocket-farm .landing{padding:12px 20px;gap:10px;grid-template-rows:minmax(0,1fr) auto auto minmax(16px,1fr) auto}
- .pocket-farm[data-screen="title"] h1{font-size:clamp(34px,9svh,48px)}
+ .pocket-farm[data-screen="title"] .game-title{font-size:clamp(34px,9svh,48px)}
  .pocket-farm .landing-subtitle{margin-bottom:12px}
  .pocket-farm .landing-buttons{flex-direction:row;justify-content:center;flex-wrap:wrap;width:100%}
  .pocket-farm .landing-buttons button{min-width:140px}
@@ -228,13 +230,124 @@
 }
 @media(max-width:340px){.pocket-farm dialog[data-ui="facility"] .cards,.pocket-farm dialog[data-ui="facility"] .shop{grid-template-columns:1fr}.pocket-farm dialog[data-ui="facility"] .sell-actions{grid-template-columns:1fr 1fr}.pocket-farm .harvest-heading{flex-direction:row}.pocket-farm .harvest-price{font-size:13px}}
 
+
+/* 网站外壳只使用 site- 前缀；游戏仍由 .pocket-farm 的独立样式管理。 */
+.farm-site{margin:0;--site-ink:#304737;--site-muted:#67735e;--site-green:#365b3d;--site-line:#d9dec8;background:#f9f7ed;color:var(--site-ink);font:15px/1.65 system-ui,sans-serif}
+.farm-site .site-nav,.farm-site .site-main,.farm-site .site-footer,.farm-site .site-nav *,.farm-site .site-main>.site-section,.farm-site .site-section *,.farm-site .site-intro *,.farm-site .site-footer *{box-sizing:border-box}
+.farm-site .site-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.farm-site .site-nav{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--site-line);background:#fbfaefed;backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top)}
+.farm-site .site-nav-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.farm-site .site-brand{display:inline-flex;align-items:center;gap:10px;color:var(--site-ink);text-decoration:none;font:800 20px/1.2 ui-monospace,monospace;letter-spacing:-.7px;white-space:nowrap}
+.farm-site .site-brand svg{width:30px;height:32px;flex:none;image-rendering:pixelated}
+.farm-site .site-links{display:flex;align-items:center;gap:8px}
+.farm-site .site-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;text-decoration:none;color:#52634c;font-size:13px;font-weight:650;border-radius:8px;white-space:nowrap}
+.farm-site .site-links a:hover{background:#e9eddb;color:#2f4d33}
+.farm-site .site-links .site-play-link{background:var(--site-green);color:#fffced;box-shadow:0 3px #213d2b18}
+.farm-site .site-links .site-play-link:hover{background:#294b31;color:#fffced}
+.farm-site .site-nav a:focus-visible,.farm-site .site-skip:focus-visible,.farm-site .site-section summary:focus-visible{outline:3px solid #b58638;outline-offset:4px}
+.farm-site .site-skip{position:fixed;z-index:30;top:8px;left:12px;padding:10px 16px;background:#fff9d9;color:#304737;border:2px solid #365b3d;border-radius:8px;transform:translateY(-180%)}
+.farm-site .site-skip:focus{transform:none}
+.farm-site .site-play{padding-top:30px;scroll-margin-top:84px}
+.farm-site .site-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
+.farm-site .site-eyebrow{margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:2px;line-height:1.5;color:#6a7e55;text-transform:uppercase}
+.farm-site .site-intro h1{max-width:720px;margin:0;font:750 clamp(26px,3.1vw,38px)/1.2 ui-monospace,monospace;letter-spacing:-1.5px;text-wrap:balance}
+.farm-site .site-intro-note{flex:0 1 270px;margin:0 0 3px;color:var(--site-muted);font-size:12px;line-height:1.7}
+.farm-site .site-game{scroll-margin-top:84px;--pf-landing-height:clamp(430px,66svh,660px);box-shadow:0 12px 36px #465c3312}
+.farm-site .site-game-note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:12px 2px 0;font-size:11px;color:#75816a}
+.farm-site .site-section{padding-block:66px;border-bottom:1px solid var(--site-line);scroll-margin-top:88px}
+.farm-site .site-section h2{margin:0 0 18px;font:750 clamp(24px,3vw,32px)/1.25 ui-monospace,monospace;letter-spacing:-1px;text-wrap:balance}
+.farm-site .site-section h3{margin:0 0 8px;font:750 16px/1.35 ui-monospace,monospace;letter-spacing:-.4px}
+.farm-site .site-section p{margin:0 0 14px}
+.farm-site .site-about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:60px;align-items:start}
+.farm-site .site-about-copy{max-width:520px;color:#61705b}
+.farm-site .site-about-copy p:last-child{margin-bottom:0}
+.farm-site .site-features{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-size:12px;font-weight:600;color:#506748}
+.farm-site .site-features li::before{content:'✦';color:#a78b42;margin-right:7px}
+.farm-site .site-how-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:24px}
+.farm-site .site-how-head h2{margin:0}
+.farm-site .site-how-head p{margin:0;font-size:13px;color:var(--site-muted)}
+.farm-site .site-how-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:start}
+.farm-site .site-steps{list-style:none;counter-reset:farm-step;margin:0;padding:0;display:grid;gap:21px}
+.farm-site .site-steps li{counter-increment:farm-step;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:16px;align-items:start}
+.farm-site .site-steps li::before{content:counter(farm-step,decimal-leading-zero);color:#8a986b;font:750 14px/1.6 ui-monospace,monospace;border-top:2px solid #c5cfaa;padding-top:4px}
+.farm-site .site-steps h3{font-size:14px;margin-bottom:3px}
+.farm-site .site-steps p{font-size:13px;color:var(--site-muted);margin:0}
+.farm-site .site-controls{padding:25px 27px;background:#edf0e0;border:1px solid #d4ddbf;border-radius:14px}
+.farm-site .site-controls>h3{font-size:18px;margin-bottom:22px}
+.farm-site .site-control-block+.site-control-block{border-top:1px solid #d2dbc0;margin-top:20px;padding-top:20px}
+.farm-site .site-control-block h4{margin:0 0 8px;font-size:13px;color:#48613f}
+.farm-site .site-control-block p{margin:0;font-size:13px;color:#5a6d50}
+.farm-site .site-controls kbd{display:inline-block;margin:2px 0;padding:1px 6px;min-width:21px;border:1px solid #aabb91;border-bottom-width:3px;border-radius:4px;background:#fffdf0;color:#405337;font:650 11px/1.5 ui-monospace,monospace;text-align:center}
+.farm-site .site-control-note{border-top:1px solid #d2dbc0;padding-top:17px;margin-top:20px!important;margin-bottom:0!important;font-size:11px!important}
+.farm-site .site-faq{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:64px}
+.farm-site .site-faq-intro p{max-width:260px;color:var(--site-muted);font-size:13px}
+.farm-site .site-faq-list{border-top:1px solid var(--site-line)}
+.farm-site .site-faq-list details{border-bottom:1px solid var(--site-line)}
+.farm-site .site-faq-list summary{position:relative;list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;padding:15px 34px 15px 0;font-size:14px;font-weight:650;line-height:1.5}
+.farm-site .site-faq-list summary::-webkit-details-marker{display:none}
+.farm-site .site-faq-list summary::after{content:'+';position:absolute;right:3px;top:50%;transform:translateY(-50%);font:400 23px/1 ui-monospace,monospace;color:#76885b}
+.farm-site .site-faq-list details[open] summary::after{content:'−'}
+.farm-site .site-faq-list details p{padding:0 24px 18px 0;margin:0;color:var(--site-muted);font-size:13px;line-height:1.8}
+.farm-site .site-soon{border-bottom:0}
+.farm-site .site-soon-head{margin-bottom:25px}
+.farm-site .site-soon-head h2{font-size:25px;margin-bottom:8px}
+.farm-site .site-soon-head p{color:var(--site-muted);font-size:13px;margin-bottom:0}
+.farm-site .site-related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.farm-site .site-concept{padding:21px;border:1px solid var(--site-line);border-radius:12px;background:#f1f1e4}
+.farm-site .site-concept:nth-child(2){background:#f0eeea}.farm-site .site-concept:nth-child(3){background:#f4eddc}
+.farm-site .site-concept-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.farm-site .site-concept svg{width:48px;height:48px;image-rendering:pixelated}
+.farm-site .site-soon-badge{border:1px solid #c5cbb3;border-radius:20px;padding:3px 9px;font-size:10px;color:#657451;background:#fffaf170;white-space:nowrap}
+.farm-site .site-concept h3{font-size:16px;margin-bottom:7px}
+.farm-site .site-concept p{font-size:12px;color:var(--site-muted);margin:0;line-height:1.75}
+.farm-site .site-footer{border-top:1px solid var(--site-line);padding:27px 0 32px;background:#f0f0e2}
+.farm-site .site-footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.farm-site .site-footer strong{font:750 15px/1.3 ui-monospace,monospace;letter-spacing:-.4px}
+.farm-site .site-footer p{margin:0;font-size:11px;color:#718063}
+@media(min-width:1500px){.farm-site .site-play{padding-top:42px}.farm-site .site-intro{margin-bottom:26px}}
+@media(max-width:760px){
+ .farm-site .site-wrap{width:calc(100% - 28px)}
+ .farm-site .site-nav-inner{min-height:62px;gap:10px}
+ .farm-site .site-brand{font-size:17px;gap:6px}.farm-site .site-brand svg{width:24px;height:27px}
+ .farm-site .site-links{gap:1px}.farm-site .site-links a{font-size:11px;padding:8px 10px}
+ .farm-site .site-play{padding-top:24px;scroll-margin-top:74px}
+ .farm-site .site-intro{display:block;margin-bottom:18px}
+ .farm-site .site-intro h1{max-width:560px;letter-spacing:-1px}
+ .farm-site .site-intro-note{max-width:390px;margin-top:12px;font-size:12px}
+ .farm-site .site-game{scroll-margin-top:74px;--pf-landing-height:clamp(430px,64svh,580px)}
+ .farm-site .site-game-note{font-size:10px}
+ .farm-site .site-section{padding-block:42px;scroll-margin-top:78px}
+ .farm-site .site-about,.farm-site .site-how-grid,.farm-site .site-faq{grid-template-columns:1fr;gap:26px}
+ .farm-site .site-how-head{display:block;margin-bottom:24px}.farm-site .site-how-head p{margin-top:10px}
+ .farm-site .site-faq-intro p{max-width:none}
+ .farm-site .site-controls{padding:22px}
+ .farm-site .site-related{grid-template-columns:1fr;gap:12px}
+ .farm-site .site-concept{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:10px;padding:17px}
+ .farm-site .site-concept-top{display:contents}.farm-site .site-concept svg{grid-column:1;grid-row:1/4;align-self:center}
+ .farm-site .site-soon-badge{grid-column:2;grid-row:2;justify-self:start;margin-bottom:8px}
+ .farm-site .site-concept h3{grid-column:2;grid-row:1;font-size:15px}
+ .farm-site .site-concept p{grid-column:2;grid-row:3}
+ .farm-site .site-footer-inner{align-items:flex-start;flex-direction:column;gap:8px}
+}
+@media(max-width:370px){.farm-site .site-brand{font-size:15px}.farm-site .site-brand svg{display:none}.farm-site .site-links a{padding:8px;font-size:11px}}
+@media(max-height:540px) and (min-width:600px){.farm-site .site-nav{position:static}.farm-site .site-game{scroll-margin-top:8px;--pf-landing-height:300px}.farm-site .site-intro{align-items:center;margin-bottom:16px}.farm-site .site-intro h1{font-size:28px}.farm-site .site-play{padding-top:20px}}
 </style>
 </head>
-<body>
-<main class="pocket-farm" data-screen="title" aria-label="Pocket Farm game">
+<body class="farm-site">
+<a class="site-skip" href="#site-main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation" data-site-nav>
+  <div class="site-wrap site-nav-inner">
+    <a class="site-brand" href="#play" aria-label="Pocket Farm — go to game"><svg viewBox="0 0 30 32" aria-hidden="true"><path fill="#aa834b" d="M5 23h20v7H5z"/><path fill="#769153" d="M13 11h4v14h-4zM2 4h9v5h5v6H8v-4H2zM19 1h9v8h-5v5h-8V8h4z"/><path fill="#a5b872" d="M3 5h7v3H3zM21 2h6v3h-6z"/></svg><span>Pocket Farm</span></a>
+    <div class="site-links"><a class="site-play-link" href="#play">Play</a><a href="#how-to-play">How to Play</a><a href="#faq">FAQ</a></div>
+  </div>
+</nav>
+<main class="site-main" id="site-main" tabindex="-1">
+<section class="site-wrap site-play" id="play" aria-labelledby="site-title" tabindex="-1">
+  <div class="site-intro"><div><p class="site-eyebrow">Free browser farming game</p><h1 id="site-title">Pocket Farm: Your Cozy Farming Game</h1></div><p class="site-intro-note">Plant your first seeds. Take a walk. Turn your harvest into a home.</p></div>
+<section class="pocket-farm site-game" data-screen="title" aria-label="Pocket Farm game">
 
   <section class="landing" data-ui="landing" aria-label="Welcome to Pocket Farm">
-  <header class="heading"><h1>Pocket Farm</h1><span class="tag">A little world to grow.</span></header>
+  <header class="heading"><h2 class="game-title">Pocket Farm</h2><span class="tag">A little world to grow.</span></header>
     <svg class="landing-art" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
       <path fill="#cee5de" d="M0 0h1000v700H0z"/>
       <path fill="#f4d48a" d="M792 57h58v58h-58zM783 69h76v35h-76z"/>
@@ -362,7 +475,54 @@
     <div class="dialog-actions"><button type="button" data-action="close-help" autofocus>Back</button><button type="button" data-action="review-guide">View guide</button></div>
   </dialog>
   <div class="screen-fade" data-ui="screen-fade" aria-hidden="true"></div>
+</section>
+<p class="site-game-note"><span>Play right here · No download or account</span><span>Progress stays in this browser</span></p>
+</section>
+<section class="site-wrap site-section site-about" id="about" aria-labelledby="about-title">
+  <div><p class="site-eyebrow">A slower kind of progress</p><h2 id="about-title">A farming game with room to make it yours.</h2><ul class="site-features"><li>Walk &amp; explore</li><li>Grow &amp; trade</li><li>Make a home</li></ul></div>
+  <div class="site-about-copy"><p>Pocket Farm is a small, original farming game you can play in your browser. Walk your farmer along the paths, plant wheat and carrots, and pick each crop when it is ready.</p><p>Your harvest goes into Storage. Visit the Market to sell it when you choose, then use your coins to unlock more land or buy furniture. Step inside your wooden house and arrange a plant, a rug, or a table, one little corner at a time.</p></div>
+</section>
+<section class="site-wrap site-section" id="how-to-play" aria-labelledby="how-title" tabindex="-1">
+  <div class="site-how-head"><div><p class="site-eyebrow">From the first seed to your front door</p><h2 id="how-title">How to play Pocket Farm</h2></div><p>Grow. Harvest. Sell. Make yourself at home.</p></div>
+  <div class="site-how-grid">
+    <ol class="site-steps">
+      <li><div><h3>Choose your crop</h3><p>Select Wheat or Carrot using the crop buttons. You begin with 30 coins and four open plots.</p></div></li>
+      <li><div><h3>Walk to a plot and plant</h3><p>Approach an empty plot and face it. Use the nearby interaction prompt to plant your selected crop. Wheat costs 5 coins; Carrot costs 10.</p></div></li>
+      <li><div><h3>Give it a little time</h3><p>Wheat grows in 15 seconds and Carrot in 30 seconds. Mature crops stay in the field until you harvest them.</p></div></li>
+      <li><div><h3>Harvest into Storage</h3><p>Interact with a mature crop to collect it. It goes straight into crop Storage. Harvesting does not give you coins yet.</p></div></li>
+      <li><div><h3>Sell at the Market</h3><p>Walk to the stall, interact, and choose Sell crops. Sell one item or all of one crop: Wheat earns 8 coins each and Carrot earns 18.</p></div></li>
+      <li><div><h3>Pick something for your home</h3><p>Choose Buy furniture at the Market. Confirm a purchase to put the item in your Furniture bag. Keep at least 5 coins for your next seeds.</p></div></li>
+      <li><div><h3>Go home and decorate</h3><p>Enter at the house door and choose Decorate. Select an owned item, tap a valid floor position, then Confirm place. You can move it or return it to your bag later.</p></div></li>
+    </ol>
+    <aside class="site-controls" aria-labelledby="controls-title"><h3 id="controls-title">Your way to play</h3>
+      <div class="site-control-block"><h4>On a computer</h4><p>After Start Game or Continue, hold <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys to move. Face a nearby object and press <kbd>E</kbd> once to interact. Click the scene to return keyboard focus.</p></div>
+      <div class="site-control-block"><h4>On a phone or tablet</h4><p>Hold the on-screen direction controls to walk. Tap Interact near a plot, door, or building. You can hold a direction and tap Interact at the same time.</p></div>
+      <div class="site-control-block"><h4>When arranging your room</h4><p>Use a mouse click or a tap to choose a floor tile, then the separate confirmation button. Green means the position is valid; red means it needs another spot.</p></div>
+      <p class="site-control-note">Panels and decorating pause walking. Outside the game, scroll and read normally. The in-game Help menu also lets you revisit the farm guide.</p>
+    </aside>
+  </div>
+</section>
+<section class="site-wrap site-section site-faq" id="faq" aria-labelledby="faq-title" tabindex="-1">
+  <div class="site-faq-intro"><p class="site-eyebrow">Before you sow</p><h2 id="faq-title">Pocket Farm FAQ</h2><p>The small details, from saving your farm to earning your next seeds.</p></div>
+  <div class="site-faq-list">
+    <details><summary>Is Pocket Farm free to play?</summary><p>Yes. You can play the full game here for free. Coins are earned in the game by selling crops; there are no real-money purchases.</p></details>
+    <details><summary>Do I need to download anything?</summary><p>No download, installation, or account is needed. Open this page in a browser and choose Start Game, or Continue if you already have a saved farm.</p></details>
+    <details><summary>Can I play on a computer and a phone?</summary><p>Yes. Computers use WASD or arrow keys and E. Phones and tablets have on-screen direction controls and an Interact button. Your saved progress stays in the browser where you played, rather than moving between devices.</p></details>
+    <details><summary>How is my progress saved?</summary><p>Pocket Farm automatically saves to localStorage in your current browser. Use the same browser and website to continue. There is no cloud save or cross-device sync. Clearing browser data, or closing a private session, may lose your progress. The game shows a warning if it cannot save.</p></details>
+    <details><summary>Why did harvesting not give me coins?</summary><p>Harvesting adds the crop to Storage. Selling is a separate choice: walk to the Market, choose Sell crops, then Sell 1 or Sell all. Only a successful sale adds coins and counts toward your crop sales goal. Crops are never automatically harvested or sold.</p></details>
+    <details><summary>What if I run out of coins?</summary><p>If crops are growing, wait and harvest them. If you have crop stock, sell it at the Market. When you have fewer than 5 coins and no crops in the fields or crop Storage, Get starter funds tops your balance up to 5. Land and furniture purchases must leave at least 5 coins for planting.</p></details>
+  </div>
+</section>
+<section class="site-wrap site-section site-soon" aria-labelledby="soon-title">
+  <div class="site-soon-head"><p class="site-eyebrow">More small worlds, someday</p><h2 id="soon-title">More Cozy Games — Coming Soon</h2><p>Concept previews only. These games are not playable yet.</p></div>
+  <div class="site-related">
+    <article class="site-concept"><div class="site-concept-top"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#a9b388" d="M4 33h40v9H4z"/><path fill="#73885a" d="M6 30h36v6H6zM10 22h5v9h-5zM27 19h5v12h-5z"/><path fill="#9f9f87" d="M16 25h13v9H16zM19 21h8v5h-8z"/><path fill="#769558" d="M28 10h11v9H28zM24 14h8v8h-8z"/><path fill="#bacb88" d="M29 11h8v4h-8zM6 20h12v5H6z"/></svg><span class="site-soon-badge">Coming soon</span></div><h3>Moss &amp; Pebble</h3><p>Arrange little stones and soft greenery in a pocket-sized garden.</p></article>
+    <article class="site-concept"><div class="site-concept-top"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b1c8ca" d="M4 16h38v12H4zM10 10h26v9H10zM18 6h12v8H18z"/><path fill="#fdf5dc" d="M13 21h26v18H13z"/><path fill="#b4a17d" d="M13 21h26v3H13zM13 36h26v3H13z"/><path fill="#d4b86c" d="m13 24 13 10 13-10v4L26 38 13 28z"/><path fill="#789986" d="M30 25h5v6h-5z"/></svg><span class="site-soon-badge">Coming soon</span></div><h3>Cloud Post</h3><p>Sort a colorful stack of postcards in a quiet little post office.</p></article>
+    <article class="site-concept"><div class="site-concept-top"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#b68c60" d="M5 37h38v5H5zM9 8h4v29H9zM35 8h4v29h-4zM9 19h30v4H9z"/><path fill="#859a68" d="M16 9h10v9H16zM16 29h13v8H16z"/><path fill="#f3dbaa" d="M16 27h13v3H16zM16 8h10v3H16z"/><path fill="#a16d4f" d="M29 30h5v6h-5z"/><path fill="#e9e0bf" d="M20 2h3v4h-3zM26 24h3v3h-3z"/></svg><span class="site-soon-badge">Coming soon</span></div><h3>Tiny Teahouse</h3><p>Find a place for every cup and make a small tea shelf feel like home.</p></article>
+  </div>
+</section>
 </main>
+<footer class="site-footer"><div class="site-wrap site-footer-inner"><strong>Pocket Farm</strong><p>A small farm, made for your browser. Grow at your own pace.</p></div></footer>
 
 <script>
 (() => {
@@ -559,7 +719,7 @@ ui('restart-dialog').addEventListener('cancel',e=>{e.preventDefault();cancelNewG
 
 const project=(x,y)=>({x,y:y*MAP.projection+MAP.offsetY});
 // 只调整画布显示尺寸；速度、碰撞半径和交互距离仍使用原世界单位。
-function fitScene(){if(screen!=='game')return;const top=ui('scene-wrap').getBoundingClientRect().top+scrollY;const height=Math.max(260,Math.min(740,Math.floor((visualViewport?.height||innerHeight)-top-16)));const value=height+'px';if(root.style.getPropertyValue('--pf-scene-height')!==value)root.style.setProperty('--pf-scene-height',value);}
+function fitScene(){if(screen!=='game')return;const top=ui('scene-wrap').getBoundingClientRect().top-root.getBoundingClientRect().top+(parseFloat(getComputedStyle(root).scrollMarginTop)||0);const height=Math.max(260,Math.min(740,Math.floor((visualViewport?.height||innerHeight)-top-16)));const value=height+'px';if(root.style.getPropertyValue('--pf-scene-height')!==value)root.style.setProperty('--pf-scene-height',value);}
 function resize(){fitScene();const r=canvas.getBoundingClientRect();if(r.width<1||r.height<1)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);view.w=r.width;view.h=r.height;const width=state.scene==='home'?640:960,height=state.scene==='home'?520:650;view.scale=decor.active?Math.min(r.width/560,r.height/470):touchMode()?Math.max(r.width/720,Math.min(r.width/480,r.height/400)):Math.min(r.width/width,r.height/height);clearInput();}
 const layoutObserver=new ResizeObserver(resize);layoutObserver.observe(canvas);layoutObserver.observe(ui('tutorial'));layoutObserver.observe(ui('wish'));layoutObserver.observe(root.querySelector('.heading'));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);
 function camera(){if(decor.active){view.x=40-(view.w/view.scale-560)/2;view.y=40-(view.h/view.scale-470)/2;return;}const w=view.w/view.scale,h=view.h/view.scale,p=project(player.x,player.y);const width=state.scene==='home'?640:960,height=state.scene==='home'?520:650;view.x=w>width?(width-w)/2:Math.max(0,Math.min(width-w,p.x-w*.5));view.y=h>height?(height-h)/2:Math.max(0,Math.min(height-h,p.y-h*.47));}
@@ -754,6 +914,22 @@ function drawWorldEffects(){
 const loaded=loadGame();renderUI();renderTitle();
 window.setInterval(()=>{if(screen==='game'&&dirtyPosition&&!loadBlocked)saveGame();},3000);
 requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* 网站导航仅滚动和移交焦点，不启动、重开游戏，也不读写存档。 */
+(() => {
+ const game=document.querySelector('.pocket-farm'),canvas=game.querySelector('canvas');
+ const releaseFocus=()=>{if(document.activeElement===canvas)canvas.blur();};
+ // 只有真正进入游戏才对齐游玩区；Play 锚点本身不更改游戏状态。
+ new MutationObserver(()=>{if(game.dataset.screen==='game')game.scrollIntoView({block:'start',behavior:'instant'});}).observe(game,{attributes:true,attributeFilter:['data-screen']});
+ document.querySelectorAll('.site-nav a,.site-skip').forEach(link=>link.addEventListener('click',()=>{
+  releaseFocus();const section=document.getElementById(link.hash.slice(1));
+  if(section?.hasAttribute('tabindex'))section.focus({preventScroll:true});
+ }));
+ document.addEventListener('pointerdown',e=>{if(!game.contains(e.target))releaseFocus();},{passive:true});
+ document.addEventListener('wheel',e=>{if(!game.contains(e.target))releaseFocus();},{passive:true});
 })();
 </script>
 </body>
