@@ -331,6 +331,40 @@
 }
 @media(max-width:370px){.farm-site .site-brand{font-size:15px}.farm-site .site-brand svg{display:none}.farm-site .site-links a{padding:8px;font-size:11px}}
 @media(max-height:540px) and (min-width:600px){.farm-site .site-nav{position:static}.farm-site .site-game{scroll-margin-top:8px;--pf-landing-height:300px}.farm-site .site-intro{align-items:center;margin-bottom:16px}.farm-site .site-intro h1{font-size:28px}.farm-site .site-play{padding-top:20px}}
+
+/* 紧凑工具栏与点触布局，所有规则仍限定在游戏容器内。 */
+.pocket-farm[data-screen="game"]>.heading{display:none}
+.pocket-farm .compact-hud{display:flex;align-items:center;gap:7px;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:8px;pointer-events:none}
+.pocket-farm .compact-hud button{pointer-events:auto;min-height:44px;padding:7px 12px;background:#fffcedf5;font-size:13px;font-weight:650;white-space:nowrap;box-shadow:0 2px #38552b25}
+.pocket-farm .compact-hud .coin-chip{display:flex;align-items:center;gap:7px;min-height:44px;padding:7px 12px;font-size:15px;background:#fff1bd;white-space:nowrap}
+.pocket-farm .coin-chip .market-coin{width:17px;height:17px}
+.pocket-farm .crop-selector{margin-right:auto}
+.pocket-farm .home-button{margin:0}
+.pocket-farm .compact-notices{display:flex;align-items:flex-start;gap:7px;margin-bottom:7px;position:relative;z-index:3}
+.pocket-farm .compact-notices>details{flex:1;min-width:0;margin:0;padding:0;border-radius:8px;font-size:12px}
+.pocket-farm .journey{display:block}
+.pocket-farm .compact-notices summary{display:list-item;list-style-position:inside;cursor:pointer;min-height:40px;padding:10px 12px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:650}
+.pocket-farm .compact-notices .wish summary{padding-top:6px;padding-bottom:6px}
+.pocket-farm .compact-notices .furniture-icon{width:24px;height:24px}
+.pocket-farm .journey-body{padding:0 12px 12px}.pocket-farm .journey-body button{margin-top:8px}
+.pocket-farm .compact-notices .wish>p,.pocket-farm .compact-notices .wish>progress,.pocket-farm .compact-notices .wish-actions{margin:0 12px 10px}
+.pocket-farm .compact-notices .wish>progress{width:calc(100% - 24px)}
+.pocket-farm .crop-options{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.pocket-farm .crop-options button{display:flex;align-items:center;gap:18px;pointer-events:auto;font-size:13px;text-align:left;padding:14px}
+.pocket-farm .crop-options .harvest-icon{width:55px;height:55px;flex:none}
+.pocket-farm .crop-options .seed-title{font-size:17px;margin-bottom:4px}
+.pocket-farm .farm-info{padding:14px;background:#edf0dd;border-radius:9px;margin:16px 0}
+.pocket-farm .farm-info h3{margin:0 0 10px}.pocket-farm .farm-info dl{margin:0 0 16px}.pocket-farm .farm-info dl>div{display:flex;justify-content:space-between;gap:16px;margin:6px 0}.pocket-farm .farm-info dd{margin:0;font-weight:650}
+.pocket-farm .menu-links{display:grid;gap:8px}
+.pocket-farm .pack-list{display:grid;gap:8px;margin-bottom:20px}.pocket-farm .pack-row{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#edf0de;border-radius:8px}.pocket-farm .pack-row .harvest-icon,.pocket-farm .pack-row .furniture-icon{width:35px;height:35px}.pocket-farm .pack-row strong{margin-left:auto}
+.pocket-farm .prompt{bottom:12px;max-width:calc(100% - 24px);font-size:12px;padding:6px 11px}
+.pocket-farm .scene .message{position:absolute;left:12px;right:12px;bottom:12px;margin:0;min-height:0;width:fit-content;max-width:calc(100% - 24px);padding:8px 12px;z-index:4;pointer-events:none;box-shadow:0 2px 9px #30473924}
+.pocket-farm .has-message .prompt{opacity:0}
+.pocket-farm .touch-note{display:none;font-size:11px;margin:0 0 7px;color:#5d7152}
+.pocket-farm .decorating .prompt{bottom:110px}
+@media(max-width:700px),(pointer:coarse){.pocket-farm .touch-note{display:block}.pocket-farm .compact-hud .home-button{margin-left:0}.pocket-farm .compact-hud button{padding:6px 9px;font-size:12px}}
+@media(max-width:400px){.pocket-farm .compact-hud{gap:5px;left:7px;right:7px}.pocket-farm .compact-hud button{padding:6px 7px;font-size:11px}.pocket-farm .compact-hud .coin-chip{padding:6px 8px;font-size:13px}.pocket-farm .compact-notices summary{padding:10px 9px;font-size:11px}.pocket-farm .home-button{position:absolute;top:52px;left:0}}
+@media(max-height:540px) and (pointer:coarse){.pocket-farm .touch-note{display:none}.pocket-farm .compact-hud{display:flex;gap:7px;align-items:center;top:7px}.pocket-farm .compact-hud .home-button{margin-top:0}.pocket-farm .prompt{bottom:10px;max-width:calc(100% - 24px)}.pocket-farm .decorating .prompt{bottom:74px}}
 </style>
 </head>
 <body class="farm-site">
@@ -392,35 +426,25 @@
     <p class="landing-note">Your little farm, saved in this browser. No account. No cross-device sync.</p>
   </section>
   <div data-ui="game-screen" hidden inert>
-  <section class="journey" data-ui="tutorial" aria-label="Farm guide" hidden>
-    <div class="journey-copy"><p class="journey-title" data-ui="tutorial-title"></p><p data-ui="tutorial-text" role="status" aria-live="polite"></p></div>
-    <button type="button" data-action="skip-guide">Skip guide</button>
-  </section>
-  <details class="wish" data-ui="wish" hidden open><summary data-ui="wish-summary"></summary>
+  <div class="compact-notices">
+  <details class="journey" data-ui="tutorial" aria-label="Farm guide" hidden>
+    <summary data-ui="tutorial-title">Farm guide</summary><div class="journey-body"><p data-ui="tutorial-text" role="status" aria-live="polite"></p><button type="button" data-action="skip-guide">Skip guide</button></div>
+  </details>
+  <details class="wish" data-ui="wish" hidden><summary data-ui="wish-summary"></summary>
     <p data-ui="wish-text"></p><progress data-ui="wish-progress" value="0" max="1" aria-label="Furniture savings"></progress>
     <div class="wish-actions"><button type="button" data-action="change-wish">Choose at Market</button><button type="button" data-action="cancel-wish">Cancel goal</button></div>
   </details>
+  </div><p class="touch-note">Tap paths to walk. Tap crops or buildings to use them. Landscape gives you more room.</p>
   <div class="scene" data-ui="scene-wrap">
-    <canvas tabindex="0" aria-label="Farm scene. Focus here, move with WASD or arrow keys, and press E to interact.">Your browser needs Canvas to play Pocket Farm.</canvas>
-    <div class="hud">
-      <div class="stats"><span class="chip scene-name" data-ui="scene-name">Farm</span>
-        <span class="chip">Coins <strong data-ui="coins">30</strong></span>
-        <span class="chip">Sales <strong data-ui="sales">0</strong></span>
-        <span class="chip">Plots <strong data-ui="plots">4 / 9</strong></span>
-        <span class="chip">Stored <strong data-ui="stock">0</strong></span>
-      </div>
-      <div class="seeds" data-ui="seeds" aria-label="Select crop"></div><button type="button" class="home-button" data-action="decorate" hidden>Decorate</button>
+    <canvas tabindex="0" aria-label="Farm scene. On touchscreens, tap paths to walk and objects to use them. On a computer, use WASD or arrow keys and E.">Your browser needs Canvas to play Pocket Farm.</canvas>
+    <div class="hud compact-hud" aria-label="Game toolbar">
+      <span class="chip coin-chip" aria-label="Coins"><span class="market-coin" aria-hidden="true"></span><strong data-ui="coins">30</strong></span>
+      <button type="button" data-action="choose-crop" class="crop-selector" aria-label="Choose crop" aria-haspopup="dialog"><span data-ui="selected-crop">Wheat</span><span aria-hidden="true"> ▾</span></button>
+      <button type="button" data-action="open-backpack" class="toolbar-button" aria-label="Open backpack" aria-haspopup="dialog"><span aria-hidden="true">▣</span> Bag <strong data-ui="stock">0</strong></button>
+      <button type="button" data-action="open-menu" class="toolbar-button" aria-label="Open game menu" aria-haspopup="dialog"><span aria-hidden="true">☰</span> Menu</button>
     </div>
-    <p class="prompt" data-ui="prompt">Click the scene to play · WASD / arrows + E</p>
-    <div class="controls" data-ui="touch-controls" aria-label="Touch controls">
-      <div class="dpad" aria-label="Movement">
-        <button type="button" class="up" data-dir="up" aria-label="Move up">▲</button>
-        <button type="button" class="left" data-dir="left" aria-label="Move left">◀</button>
-        <button type="button" class="right" data-dir="right" aria-label="Move right">▶</button>
-        <button type="button" class="down" data-dir="down" aria-label="Move down">▼</button>
-      </div>
-      <button type="button" class="interact" data-action="interact">Interact<br>E</button>
-    </div>
+    <p class="prompt" data-ui="prompt">Tap a path or an object</p>
+    <p class="message" data-ui="message" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <div class="buildbar" data-ui="buildbar" hidden>
       <button type="button" class="primary" data-action="confirm-place">Confirm place</button>
       <button type="button" data-action="cancel-place">Cancel</button>
@@ -430,19 +454,15 @@
     </div>
   </div>
   <section class="decorator" data-ui="decorator" hidden><h2>Furniture bag</h2><p>Choose an owned item, then tap the floor and confirm. Tap placed furniture to move it or return it. Red: invalid. Green: valid.</p><div class="bag" data-ui="bag"></div><p data-ui="selection-info"></p><h3>Placed furniture</h3><div class="bag" data-ui="placed-list"></div></section>
-  <p class="message" data-ui="message" role="status" aria-live="polite" aria-atomic="true">Walk to a plot. Harvest crops into Storage; sell them at the Market.</p>
   <section class="funding" data-ui="funding" aria-label="Funding help" hidden>
     <p data-ui="funding-text"></p><button type="button" data-action="starter" hidden>Get starter funds</button>
   </section>
-  <p class="save-status" data-ui="save-status" role="status"></p><section class="load-error" data-ui="load-error" hidden><p>The saved game could not be read. The old save has been kept and automatic saving is blocked. Restart to replace it, or fix the browser storage and reload.</p><button type="button" data-action="reset-save">Reset saved game</button></section>
-  <div class="footer">
-    <div class="goal"><span data-ui="goal-text"></span><progress data-ui="progress" value="0" max="200" aria-label="Sales goal"></progress></div>
-    <button type="button" data-action="game-help">Help</button>
-    <button type="button" data-action="return-title">Back to title</button>
-    <button type="button" data-action="restart">New Game</button>
+  <section class="load-error" data-ui="load-error" hidden><p>The saved game could not be read. The old save has been kept and automatic saving is blocked. Restart to replace it, or fix the browser storage and reload.</p><button type="button" data-action="reset-save">Reset saved game</button></section>
   </div>
-  <p class="help">Hold WASD / arrows to walk; click the scene to return keyboard focus. Face an object and press E once. On touch screens, hold a direction and tap Interact. Panels pause walking; crops keep growing. Progress is saved in this browser only. No cross-device sync.</p>
-  </div>
+  <dialog data-ui="crop-dialog" aria-labelledby="pf-crop-title"><h2 id="pf-crop-title">Choose a crop</h2><p>Select what to plant. Tap a plot on a phone, or approach it and press E on a computer.</p><div class="seeds crop-options" data-ui="seeds" aria-label="Select crop"></div><div class="dialog-actions"><button type="button" data-action="close-crops">Back to farm</button></div></dialog>
+  <dialog data-ui="backpack-dialog" aria-labelledby="pf-backpack-title"><h2 id="pf-backpack-title">Backpack</h2><p>Crops stay in Storage until you choose to sell at the Market. Furniture is kept separately.</p><div data-ui="backpack-content"></div><div class="dialog-actions"><button type="button" data-action="close-backpack">Back to farm</button></div></dialog>
+  <dialog data-ui="menu-dialog" aria-labelledby="pf-menu-title"><h2 id="pf-menu-title">Farm menu</h2><section class="farm-info"><h3>Farm info</h3><dl><div><dt>Location</dt><dd data-ui="scene-name">Farm</dd></div><div><dt>Crop sales</dt><dd><span data-ui="sales">0</span> coins</dd></div><div><dt>Open plots</dt><dd data-ui="plots">4 / 9</dd></div></dl><div class="goal"><span data-ui="goal-text"></span><progress data-ui="progress" value="0" max="200" aria-label="Sales goal"></progress></div></section><div class="menu-links"><button type="button" class="home-button" data-action="decorate" hidden>Decorate home</button><button type="button" data-action="game-help">How to Play</button><button type="button" data-action="return-title">Back to title</button><button type="button" data-action="restart">New Game</button></div><p class="save-status" data-ui="save-status" role="status"></p><div class="dialog-actions"><button type="button" data-action="close-menu">Back to farm</button></div></dialog>
+  <dialog data-ui="unlock-dialog" aria-labelledby="pf-unlock-title"><h2 id="pf-unlock-title">More room to grow?</h2><p data-ui="unlock-description"></p><div class="dialog-actions"><button type="button" data-action="cancel-unlock" autofocus>Cancel</button><button type="button" class="primary" data-action="confirm-unlock">Unlock · 30 coins</button></div></dialog>
   <dialog data-ui="facility" aria-labelledby="pf-facility-title">
     <header class="market-header"><svg class="market-sign" viewBox="0 0 48 48" aria-hidden="true"><path fill="#795635" d="M6 19h4v25H6zM38 19h4v25h-4zM4 32h40v12H4z"/><path fill="#b68b50" d="M7 34h34v7H7z"/><path fill="#e7dca5" d="M4 8h40l4 13H0z"/><path fill="#678045" d="M4 8h8L9 21H0zM20 8h8v13h-9zM36 8h8l4 13H38z"/><path fill="#425d36" d="M0 21h9v4H0zM19 21h9v4h-9zM38 21h10v4H38z"/><path fill="#da9f42" d="M12 27h7v5h-7zM20 25h6v7h-6z"/><path fill="#6b8847" d="M28 26h8v6h-8z"/></svg><div class="market-heading"><h2 id="pf-facility-title" data-ui="facility-title"></h2><p data-ui="facility-description"></p></div><div class="market-balance" aria-label="Current coins"><span class="market-coin" aria-hidden="true"></span><span data-ui="market-coins">30 coins</span></div><button type="button" class="market-close" data-action="close-market" aria-label="Close panel">×</button></header>
     <div class="tabs market-tabs" data-ui="market-tabs" hidden><button type="button" data-action="sell-tab">Sell crops</button><button type="button" data-action="buy-tab">Buy furniture</button></div>
@@ -467,10 +487,10 @@
     <h2 id="pf-help-title">How to Play</h2>
     <ul class="guide-list">
       <li><strong>Desktop:</strong> hold WASD or arrow keys to move (click the scene to refocus), and press E once to interact with a nearby object you face.</li>
-      <li><strong>Touch:</strong> hold the direction controls and tap Interact. You can use both at the same time.</li>
+      <li><strong>Touch:</strong> tap a walkable path to move. Tap a plot, door, Storage, or Market to walk over and interact. Landscape gives you more room.</li>
       <li>Choose Wheat or Carrot. Plant, wait, then harvest into crop Storage. Walk to the Market and choose Sell crops to earn coins.</li>
       <li>Use coins to unlock plots or Buy furniture at the Market. Keep 5 coins for planting.</li>
-      <li>Enter the house at its door. Use Decorate to choose furniture, tap the floor, then confirm. Move or return placed items to the Furniture bag.</li>
+      <li>Enter the house at its door. Use Menu → Decorate home to choose furniture, tap the floor, then confirm. Move or return placed items to the Furniture bag.</li>
     </ul>
     <div class="dialog-actions"><button type="button" data-action="close-help" autofocus>Back</button><button type="button" data-action="review-guide">View guide</button></div>
   </dialog>
@@ -486,17 +506,17 @@
   <div class="site-how-head"><div><p class="site-eyebrow">From the first seed to your front door</p><h2 id="how-title">How to play Pocket Farm</h2></div><p>Grow. Harvest. Sell. Make yourself at home.</p></div>
   <div class="site-how-grid">
     <ol class="site-steps">
-      <li><div><h3>Choose your crop</h3><p>Select Wheat or Carrot using the crop buttons. You begin with 30 coins and four open plots.</p></div></li>
-      <li><div><h3>Walk to a plot and plant</h3><p>Approach an empty plot and face it. Use the nearby interaction prompt to plant your selected crop. Wheat costs 5 coins; Carrot costs 10.</p></div></li>
+      <li><div><h3>Choose your crop</h3><p>Select Wheat or Carrot using the compact crop selector. You begin with 30 coins and four open plots.</p></div></li>
+      <li><div><h3>Walk to a plot and plant</h3><p>Approach an empty plot and face it. On a phone, tap the plot to walk over and plant. On a computer, use the nearby interaction prompt. Wheat costs 5 coins; Carrot costs 10.</p></div></li>
       <li><div><h3>Give it a little time</h3><p>Wheat grows in 15 seconds and Carrot in 30 seconds. Mature crops stay in the field until you harvest them.</p></div></li>
-      <li><div><h3>Harvest into Storage</h3><p>Interact with a mature crop to collect it. It goes straight into crop Storage. Harvesting does not give you coins yet.</p></div></li>
+      <li><div><h3>Harvest into Storage</h3><p>Tap a mature crop on a phone, or walk close and press E on a computer, to collect it. It goes straight into crop Storage. Harvesting does not give you coins yet.</p></div></li>
       <li><div><h3>Sell at the Market</h3><p>Walk to the stall, interact, and choose Sell crops. Sell one item or all of one crop: Wheat earns 8 coins each and Carrot earns 18.</p></div></li>
       <li><div><h3>Pick something for your home</h3><p>Choose Buy furniture at the Market. Confirm a purchase to put the item in your Furniture bag. Keep at least 5 coins for your next seeds.</p></div></li>
-      <li><div><h3>Go home and decorate</h3><p>Enter at the house door and choose Decorate. Select an owned item, tap a valid floor position, then Confirm place. You can move it or return it to your bag later.</p></div></li>
+      <li><div><h3>Go home and decorate</h3><p>Enter at the house door and choose Menu → Decorate home. Select an owned item, tap a valid floor position, then Confirm place. You can move it or return it to your bag later.</p></div></li>
     </ol>
     <aside class="site-controls" aria-labelledby="controls-title"><h3 id="controls-title">Your way to play</h3>
       <div class="site-control-block"><h4>On a computer</h4><p>After Start Game or Continue, hold <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys to move. Face a nearby object and press <kbd>E</kbd> once to interact. Click the scene to return keyboard focus.</p></div>
-      <div class="site-control-block"><h4>On a phone or tablet</h4><p>Hold the on-screen direction controls to walk. Tap Interact near a plot, door, or building. You can hold a direction and tap Interact at the same time.</p></div>
+      <div class="site-control-block"><h4>On a phone or tablet</h4><p>Tap paths to walk around obstacles. Tap a plot, door, Storage, or Market to walk over and use it. Turn your phone sideways for more room.</p></div>
       <div class="site-control-block"><h4>When arranging your room</h4><p>Use a mouse click or a tap to choose a floor tile, then the separate confirmation button. Green means the position is valid; red means it needs another spot.</p></div>
       <p class="site-control-note">Panels and decorating pause walking. Outside the game, scroll and read normally. The in-game Help menu also lets you revisit the farm guide.</p>
     </aside>
@@ -507,7 +527,7 @@
   <div class="site-faq-list">
     <details><summary>Is Pocket Farm free to play?</summary><p>Yes. You can play the full game here for free. Coins are earned in the game by selling crops; there are no real-money purchases.</p></details>
     <details><summary>Do I need to download anything?</summary><p>No download, installation, or account is needed. Open this page in a browser and choose Start Game, or Continue if you already have a saved farm.</p></details>
-    <details><summary>Can I play on a computer and a phone?</summary><p>Yes. Computers use WASD or arrow keys and E. Phones and tablets have on-screen direction controls and an Interact button. Your saved progress stays in the browser where you played, rather than moving between devices.</p></details>
+    <details><summary>Can I play on a computer and a phone?</summary><p>Yes. Computers use WASD or arrow keys and E. Phones and tablets use tap-to-walk controls: tap a path to move, or tap a plot or building to walk over and use it. Your saved progress stays in the browser where you played, rather than moving between devices.</p></details>
     <details><summary>How is my progress saved?</summary><p>Pocket Farm automatically saves to localStorage in your current browser. Use the same browser and website to continue. There is no cloud save or cross-device sync. Clearing browser data, or closing a private session, may lose your progress. The game shows a warning if it cannot save.</p></details>
     <details><summary>Why did harvesting not give me coins?</summary><p>Harvesting adds the crop to Storage. Selling is a separate choice: walk to the Market, choose Sell crops, then Sell 1 or Sell all. Only a successful sale adds coins and counts toward your crop sales goal. Crops are never automatically harvested or sold.</p></details>
     <details><summary>What if I run out of coins?</summary><p>If crops are growing, wait and harvest them. If you have crop stock, sell it at the Market. When you have fewer than 5 coins and no crops in the fields or crop Storage, Get starter funds tops your balance up to 5. Land and furniture purchases must leave at least 5 coins for planting.</p></details>
@@ -557,6 +577,7 @@ const SAVE_KEY='pocket-farm-life-v1';
 // 反馈不入存档，永不在动画结束时更改金币、作物或库存。
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 let effects=[],saleUntil=0,helpReturn='title';
+let navigation=null,tapMarker=null,pendingUnlock=null,messageUntil=0;const recentTapActions=new Map();
 const keys=new Set(),touches=new Map(),cropButtons=new Map(),cards=new Map(),shopCards=new Map(),bagButtons=new Map();
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const keyDirections={KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
@@ -570,8 +591,8 @@ function furnitureRect(f){const d=FURNITURE[f.type];return{x:ROOM.x+f.gx*ROOM.ti
 function roomColliders(items=state.furniture){return items.filter(f=>placed(f)&&FURNITURE[f.type].solid).map(f=>({...furnitureRect(f),id:f.id}));}
 function colliders(){return state.scene==='home'?roomColliders():farmColliders;}
 function interactionObjects(){return state.scene==='farm'?farmObjects:[exit,...state.furniture.filter(f=>placed(f)&&f.type==='chair').map(f=>{const r=furnitureRect(f);return{id:f.id,kind:'chair',x:r.x+r.w/2,y:r.y+r.h/2,w:r.w,h:r.h};})];}
-function message(text,tone='info'){ui('message').textContent=text;ui('message').dataset.tone=tone;ui('panel-message').textContent=text;}
-function clearInput(){keys.clear();touches.clear();player.moving=false;root.querySelectorAll('[data-dir]').forEach(b=>b.dataset.down='false');}
+function message(text,tone='info'){ui('message').textContent=text;ui('message').dataset.tone=tone;ui('panel-message').textContent=text;ui('message').hidden=false;messageUntil=performance.now()+(tone==='error'?7000:2600);ui('scene-wrap').classList.add('has-message');}
+function clearInput(){keys.clear();touches.clear();player.moving=false;cancelNavigation();}
 function showDialog(n){clearFeedback();clearInput();ui(n).showModal();}
 function closeFacility(){clearFeedback();panel=null;pendingBuy=null;ui('facility').close();clearInput();canvas.focus({preventScroll:true});}
 function finish(text){syncTutorial();message(text);renderUI();saveGame();}
@@ -607,12 +628,12 @@ function readInput(){let dx=0,dy=0;const active=new Set([...keys].map(k=>keyDire
 function nearestPoint(o){const r=rectOf(o);return{x:Math.max(r.x,Math.min(player.x,r.x+r.w)),y:Math.max(r.y,Math.min(player.y,r.y+r.h))};}
 function canReach(o){const p=nearestPoint(o),distance=Math.hypot(p.x-player.x,p.y-player.y);if(distance>CONFIG.reach)return false;const n=Math.max(1,Math.ceil(distance/3));for(let i=1;i<n;i++){const x=player.x+(p.x-player.x)*i/n,y=player.y+(p.y-player.y)*i/n;if(colliders().some(c=>c.id!==o.id&&intersects(x,y,c,2)))return false;}return true;}
 function selectTarget(){const[fx,fy]=directions[player.face];return interactionObjects().map(o=>{const dx=o.x-player.x,dy=o.y-player.y,p=nearestPoint(o);return{o,dot:(dx*fx+dy*fy)/(Math.hypot(dx,dy)||1),distance:Math.hypot(p.x-player.x,p.y-player.y)};}).filter(c=>c.dot>=.55&&canReach(c.o)).sort((a,b)=>a.distance-b.distance||b.dot-a.dot)[0]?.o||null;}
-function targetText(o){return targetTextDesktop(o).replace(/^E:/,touchMode()?'Interact:':'E:');}
+function targetText(o){if(touchMode())return navigation?(navigation.objectId?'Walking to your target…':'Walking to the marked path…'):(o?targetTextDesktop(o).replace(/^E:/,'Tap:'):'Tap a path to walk · tap an object to use it');return targetTextDesktop(o);}
 function targetTextDesktop(o){if(player.seated)return'E: Stand up · or move to leave';if(!o)return'Face a nearby object';if(o.kind==='home')return'E: Enter home';if(o.kind==='exit')return'E: Return to farm';if(o.kind==='chair')return'E: Sit on Wooden Chair';if(o.kind==='storage')return'E: Open crop Storage';if(o.kind==='market')return'E: Open Market';const p=state.plots[o.index],s=statusOf(p);return s==='locked'?`E: Unlock plot ${o.index+1} · ${CONFIG.unlockCost} coins`:s==='empty'?`E: Plant ${CROPS[state.selected].name} · ${CROPS[state.selected].cost} coins`:s==='ready'?`E: Harvest ${CROPS[p.crop].name} into Storage`:`E: Inspect ${CROPS[p.crop].name} · ${Math.ceil((p.readyAt-Date.now())/1000)}s`;}
 function switchScene(scene){clearFeedback();standUp();state.scene=scene;player={...initialPlayer(),...(scene==='home'?ROOM.spawn:{x:190,y:235}),face:scene==='home'?'up':'down'};target=null;clearInput();resize();finish(scene==='home'?'Welcome home. Use Decorate to arrange your furniture.':'Back on the farm.');}
 function standUp(){if(!player.seated)return;const p=player.seatReturn;player.seated=null;player.seatReturn=null;if(p&&canStand(p.x,p.y)){player.x=p.x;player.y=p.y;}else Object.assign(player,state.scene==='home'?ROOM.spawn:MAP.spawn);dirtyPosition=true;}
-function sit(id){const f=state.furniture.find(f=>f.id===id&&placed(f));if(!f)return;const r=furnitureRect(f);player.seatReturn={x:player.x,y:player.y};player.seated=id;player.x=r.x+r.w/2;player.y=r.y+r.h/2+8;player.face='down';clearInput();message('A quiet moment. Press E or move to stand up.');saveGame();}
-function interact(){if(paused())return;const now=performance.now();if(now-lastInteract<CONFIG.interactionDelay)return;lastInteract=now;if(player.seated){standUp();saveGame();return;}target=selectTarget();if(!target)return message('Move closer and face an object.');if(target.kind==='home')return switchScene('home');if(target.kind==='exit')return switchScene('farm');if(target.kind==='chair')return sit(target.id);if(target.kind!=='plot')return openFacility(target);const p=state.plots[target.index],s=statusOf(p);if(s==='locked')unlock(target.index);else if(s==='empty')sow(target.index);else if(s==='ready')harvest(target.index);else message(`${CROPS[p.crop].name}: ${Math.ceil((p.readyAt-Date.now())/1000)}s left. No coins spent.`);}
+function sit(id){const f=state.furniture.find(f=>f.id===id&&placed(f));if(!f)return;const r=furnitureRect(f);player.seatReturn={x:player.x,y:player.y};player.seated=id;player.x=r.x+r.w/2;player.y=r.y+r.h/2+8;player.face='down';clearInput();message(touchMode()?'A quiet moment. Tap a path to stand up.':'A quiet moment. Press E or move to stand up.');saveGame();}
+function interact(){if(paused())return;const now=performance.now();if(now-lastInteract<CONFIG.interactionDelay)return;lastInteract=now;if(player.seated){standUp();saveGame();return;}target=selectTarget();if(!target)return message('Move closer and face an object.');if(target.kind==='home')return switchScene('home');if(target.kind==='exit')return switchScene('farm');if(target.kind==='chair')return sit(target.id);if(target.kind!=='plot')return openFacility(target);const p=state.plots[target.index],s=statusOf(p);if(s==='locked')requestUnlock(target.index);else if(s==='empty')sow(target.index);else if(s==='ready')harvest(target.index);else message(`${CROPS[p.crop].name}: ${Math.ceil((p.readyAt-Date.now())/1000)}s left. No coins spent.`);}
 function sow(id){if(screen!=='game')return;const p=state.plots[id],c=CROPS[state.selected];if(statusOf(p)!=='empty')return;if(state.coins<c.cost)return fail(`Not enough coins. ${c.name} costs ${c.cost}.`);state.coins-=c.cost;p.crop=state.selected;p.readyAt=Date.now()+c.growSeconds*1000;if(state.selected==='wheat')guideEvent('planted');addEffect('sow',fields[id],`−${c.cost} coins`,state.selected);finish(`${c.name} planted!`);}
 function harvest(id){if(screen!=='game')return;const p=state.plots[id];if(statusOf(p)!=='ready')return;const c=p.crop;p.crop=null;p.readyAt=0;state.storage[c]++;if(c==='wheat')guideEvent('harvested');addEffect('harvest',fields[id],`+1 ${CROPS[c].name}`,c);finish(`${CROPS[c].name} harvested! Added to crop Storage.`);}
 function unlock(id){if(screen!=='game')return;const p=state.plots[id];if(p.unlocked)return;if(id!==nextLocked())return fail(`Unlock plot ${nextLocked()+1} first.`);if(state.coins-CONFIG.unlockCost<CONFIG.reserve)return fail('Keep 5 coins for planting.');state.coins-=CONFIG.unlockCost;p.unlocked=true;finish(`Plot ${id+1} unlocked!`);}
@@ -644,11 +665,11 @@ const coinIcon=`<span class="market-coin" aria-hidden="true"></span>`;
 action('sell-tab').insertAdjacentHTML('afterbegin',cropArt('wheat'));
 action('buy-tab').insertAdjacentHTML('afterbegin',icon('chair'));
 action('close-market').addEventListener('click',()=>action('close-facility').click());
-Object.entries(CROPS).forEach(([id,c])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span class="seed-title">${c.name}</span>Cost ${c.cost} · ${c.growSeconds}s · Sell ${c.sell}`;b.addEventListener('click',()=>{state.selected=id;renderUI();saveGame();canvas.focus({preventScroll:true});});ui('seeds').append(b);cropButtons.set(id,b);const card=document.createElement('article');card.className='card';card.dataset.crop=id;card.innerHTML=`<div class="harvest-art">${cropArt(id)}</div><div class="harvest-heading"><h3>${c.name}</h3><span class="stock-badge"><strong data-part="stock"></strong> in stock</span></div><p class="harvest-price">${coinIcon}<span>${c.sell} coins / each</span></p><p class="inventory-value">Inventory value: <strong data-part="value"></strong> coins</p><p data-part="status" hidden></p><div class="sell-actions"><button type="button" data-sell="one" aria-label="Sell 1 ${c.name}">Sell 1</button><button type="button" data-sell="all" aria-label="Sell all ${c.name}">Sell all</button></div>`;card.querySelector('[data-sell="one"]').addEventListener('click',()=>sell(id,1));card.querySelector('[data-sell="all"]').addEventListener('click',()=>sell(id,'all'));ui('cards').append(card);cards.set(id,card);});
+Object.entries(CROPS).forEach(([id,c])=>{const b=document.createElement('button');b.type='button';b.innerHTML=`${cropArt(id)}<span><span class="seed-title">${c.name}</span>Cost: ${c.cost} coins<br>Grow time: ${c.growSeconds}s · Sell price: ${c.sell} coins</span>`;b.addEventListener('click',()=>{state.selected=id;renderUI();saveGame();ui('crop-dialog').close();clearInput();canvas.focus({preventScroll:true});});ui('seeds').append(b);cropButtons.set(id,b);const card=document.createElement('article');card.className='card';card.dataset.crop=id;card.innerHTML=`<div class="harvest-art">${cropArt(id)}</div><div class="harvest-heading"><h3>${c.name}</h3><span class="stock-badge"><strong data-part="stock"></strong> in stock</span></div><p class="harvest-price">${coinIcon}<span>${c.sell} coins / each</span></p><p class="inventory-value">Inventory value: <strong data-part="value"></strong> coins</p><p data-part="status" hidden></p><div class="sell-actions"><button type="button" data-sell="one" aria-label="Sell 1 ${c.name}">Sell 1</button><button type="button" data-sell="all" aria-label="Sell all ${c.name}">Sell all</button></div>`;card.querySelector('[data-sell="one"]').addEventListener('click',()=>sell(id,1));card.querySelector('[data-sell="all"]').addEventListener('click',()=>sell(id,'all'));ui('cards').append(card);cards.set(id,card);});
 Object.entries(FURNITURE).forEach(([type,f])=>{const card=document.createElement('article');card.className='shop-card';card.dataset.furniture=type;card.innerHTML=`${icon(type)}<h3>${f.name}</h3><p>${f.price} coins · ${f.w} × ${f.h} tiles</p><p class="shop-reason"></p><button type="button">Buy ${f.name}</button><button type="button" data-wish="${type}">Set as goal</button>`;card.querySelector('button').addEventListener('click',()=>requestBuy(type));card.querySelector('[data-wish]').addEventListener('click',()=>setWish(type));shopCards.set(type,card);ui('shop').append(card);const b=document.createElement('button');b.type='button';b.dataset.bag=type;b.addEventListener('click',()=>chooseFurniture(type));bagButtons.set(type,b);ui('bag').append(b);});
 function renderPanels(){const buy=panel==='market'&&marketTab==='buy';ui('market-coins').textContent=state.coins+' coins';ui('market-section-title').textContent=buy?'Make yourself at home':'Your harvest';ui('market-section-note').textContent=buy?'Little things for your little home':panel==='storage'?'Your harvests are safe here':'Choose what to sell';ui('market-empty').hidden=buy||hasStock();ui('market-tabs').hidden=panel!=='market';action('sell-tab').setAttribute('aria-pressed',String(!buy));action('buy-tab').setAttribute('aria-pressed',String(buy));ui('cards').hidden=buy;ui('shop-area').hidden=!buy;cards.forEach((card,id)=>{const n=state.storage[id];card.querySelector('[data-part="stock"]').textContent=n;card.querySelector('[data-part="value"]').textContent=n*CROPS[id].sell;card.querySelector('[data-part="status"]').textContent=n?'Ready to sell at the Market.':'No stock';card.querySelector('.sell-actions').hidden=panel!=='market'||buy;card.querySelectorAll('button').forEach(b=>b.disabled=!n);});shopCards.forEach((card,type)=>{const disabled=state.coins-FURNITURE[type].price<5;card.querySelector('button').disabled=disabled;card.querySelector('.shop-reason').textContent=disabled?'Keep 5 coins for planting.':'';card.querySelector('[data-wish]').textContent=state.wish?.type===type&&!state.wish.completed?'Current goal':'Set as goal';});ui('bag-summary').hidden=!buy;ui('bag-summary').replaceChildren();const bagTitle=document.createElement('strong');bagTitle.textContent='Furniture bag';ui('bag-summary').append(bagTitle);let bagCount=0;Object.entries(FURNITURE).forEach(([type,f])=>{const n=state.furniture.filter(i=>i.type===type&&!placed(i)).length;if(n){const item=document.createElement('span');item.textContent=`${f.name} × ${n}`;ui('bag-summary').append(item);bagCount+=n;}});if(!bagCount)ui('bag-summary').append('No furniture in your bag yet.');}
-function renderDecor(){const list=ui('placed-list');list.replaceChildren();state.furniture.filter(placed).forEach(item=>{const button=document.createElement('button');button.type='button';button.dataset.placed=item.id;button.textContent=FURNITURE[item.type].name;button.setAttribute('aria-pressed',String(decor.selected===item.id));button.addEventListener('click',()=>{if(!decor.active)return;decor.draft=null;decor.selected=item.id;renderDecor();});list.append(button);});if(!list.children.length)list.textContent='Nothing placed yet.';ui('decorator').hidden=!decor.active;ui('buildbar').hidden=!decor.active;ui('touch-controls').hidden=decor.active;ui('scene-wrap').classList.toggle('decorating',decor.active);const d=decor.draft,f=state.furniture.find(f=>f.id===(d?.id||decor.selected));bagButtons.forEach((b,type)=>{const n=state.furniture.filter(f=>f.type===type&&!placed(f)).length;b.textContent=`${FURNITURE[type].name} × ${n}`;b.disabled=!n;b.setAttribute('aria-pressed',String(d?.mode==='new'&&f?.type===type));});action('confirm-place').hidden=!d;action('confirm-place').disabled=!!draftError();action('cancel-place').hidden=!d;action('move-furniture').hidden=!!d||!f;action('return-furniture').hidden=!!d||!f;ui('selection-info').textContent=d?`${f?FURNITURE[f.type].name:''}: ${draftError()||'Valid position. Confirm to place.'}`:f?`${FURNITURE[f.type].name} selected. Move or return to bag.`:'No furniture selected.';}
-function renderUI(){ui('coins').textContent=state.coins;ui('sales').textContent=state.sales;ui('plots').textContent=`${state.plots.filter(p=>p.unlocked).length} / 9`;ui('stock').textContent=Object.values(state.storage).reduce((a,b)=>a+b,0);ui('scene-name').textContent=state.scene==='home'?'Home':'Farm';ui('seeds').hidden=state.scene==='home';action('decorate').hidden=state.scene!=='home'||decor.active;cropButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===state.selected)));ui('goal-text').textContent=state.sales>=CONFIG.salesGoal?`Goal complete · Crop sales ${state.sales}`:`Crop sales goal: ${state.sales} / ${CONFIG.salesGoal}`;ui('progress').max=CONFIG.salesGoal;ui('progress').value=Math.min(state.sales,CONFIG.salesGoal);ui('funding').hidden=state.coins>=5;action('starter').hidden=!canClaim();ui('funding-text').textContent=hasStock()?'You have crops in Storage. Sell them at the Market.':hasCrops()?'Harvest your crops, then sell them at the Market.':'No crops or crop stock left. Get starter funds to restore your balance to 5.';renderPanels();renderDecor();renderJourney();renderWish();}
+function renderDecor(){const list=ui('placed-list');list.replaceChildren();state.furniture.filter(placed).forEach(item=>{const button=document.createElement('button');button.type='button';button.dataset.placed=item.id;button.textContent=FURNITURE[item.type].name;button.setAttribute('aria-pressed',String(decor.selected===item.id));button.addEventListener('click',()=>{if(!decor.active)return;decor.draft=null;decor.selected=item.id;renderDecor();});list.append(button);});if(!list.children.length)list.textContent='Nothing placed yet.';ui('decorator').hidden=!decor.active;ui('buildbar').hidden=!decor.active;ui('scene-wrap').classList.toggle('decorating',decor.active);const d=decor.draft,f=state.furniture.find(f=>f.id===(d?.id||decor.selected));bagButtons.forEach((b,type)=>{const n=state.furniture.filter(f=>f.type===type&&!placed(f)).length;b.textContent=`${FURNITURE[type].name} × ${n}`;b.disabled=!n;b.setAttribute('aria-pressed',String(d?.mode==='new'&&f?.type===type));});action('confirm-place').hidden=!d;action('confirm-place').disabled=!!draftError();action('cancel-place').hidden=!d;action('move-furniture').hidden=!!d||!f;action('return-furniture').hidden=!!d||!f;ui('selection-info').textContent=d?`${f?FURNITURE[f.type].name:''}: ${draftError()||'Valid position. Confirm to place.'}`:f?`${FURNITURE[f.type].name} selected. Move or return to bag.`:'No furniture selected.';}
+function renderUI(){ui('coins').textContent=state.coins;ui('sales').textContent=state.sales;ui('plots').textContent=`${state.plots.filter(p=>p.unlocked).length} / 9`;ui('stock').textContent=Object.values(state.storage).reduce((a,b)=>a+b,0);ui('scene-name').textContent=state.scene==='home'?'Home':'Farm';ui('selected-crop').textContent=CROPS[state.selected].name;renderBackpack();action('decorate').hidden=state.scene!=='home'||decor.active;cropButtons.forEach((b,id)=>b.setAttribute('aria-pressed',String(id===state.selected)));ui('goal-text').textContent=state.sales>=CONFIG.salesGoal?`Goal complete · Crop sales ${state.sales}`:`Crop sales goal: ${state.sales} / ${CONFIG.salesGoal}`;ui('progress').max=CONFIG.salesGoal;ui('progress').value=Math.min(state.sales,CONFIG.salesGoal);ui('funding').hidden=state.coins>=5;action('starter').hidden=!canClaim();ui('funding-text').textContent=hasStock()?'You have crops in Storage. Sell them at the Market.':hasCrops()?'Harvest your crops, then sell them at the Market.':'No crops or crop stock left. Get starter funds to restore your balance to 5.';renderPanels();renderDecor();renderJourney();renderWish();}
 // 存档严格校验。读取失败时不覆盖原始数据，只有用户确认重开后才解除写入锁。
 const validInt=n=>Number.isSafeInteger(n)&&n>=0;
 function validateSave(data){
@@ -662,16 +683,21 @@ function validateSave(data){
  clean.wish=s.wish&&Object.hasOwn(FURNITURE,s.wish.type)?{type:s.wish.type,completed:s.wish.completed===true,collapsed:s.wish.collapsed===true}:null;
  return{state:clean,player:data.player};
 }
-function saveStatus(text,error=false){ui('save-status').textContent=text;ui('save-status').dataset.error=String(error);saveWarning=error?text:'';if(screen!=='game')renderTitle();}
+function saveStatus(text,error=false){ui('save-status').textContent=text;ui('save-status').dataset.error=String(error);saveWarning=error?text:'';if(error&&screen==='game')message(text,'error');if(screen!=='game')renderTitle();}
 function saveGame(){if(loadBlocked||!hasProgress)return false;try{const p=player.seated&&player.seatReturn?player.seatReturn:player;localStorage.setItem(SAVE_KEY,JSON.stringify({version:1,state,player:{x:p.x,y:p.y,face:player.face}}));dirtyPosition=false;saveStatus('Saved in this browser. No cross-device sync.');return true;}catch(error){saveStatus('当前进度未保存 / Progress not saved. Browser storage is unavailable or full.',true);return false;}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw===null)return'new';const data=validateSave(JSON.parse(raw));state=data.state;player={...initialPlayer(),x:data.player.x,y:data.player.y,face:Object.hasOwn(directions,data.player.face)?data.player.face:'down'};if(!canStand(player.x,player.y)||(state.scene==='home'&&!pathToDoor(player.x,player.y))){Object.assign(player,state.scene==='home'?ROOM.spawn:MAP.spawn);message('Saved position was unsafe. Moved to a safe landing.');}hasProgress=true;saveStatus('Saved game restored in this browser.');return'loaded';}catch(error){loadBlocked=true;ui('load-error').hidden=false;saveStatus('存档读取失败；当前进度未保存 / Saved game could not be read. Old save kept.',true);return'blocked';}}
-function restart(){clearFeedback();hasProgress=true;root.querySelectorAll('dialog[open]').forEach(d=>d.close());state=initialState();player=initialPlayer();panel=null;pendingBuy=null;decor={active:false,draft:null,selected:null};target=null;lastInteract=-Infinity;loadBlocked=false;ui('load-error').hidden=true;clearInput();lastFrame=performance.now();resize();finish('Fresh start. Coins, crops, furniture and room layout have been reset.');canvas.focus({preventScroll:true});}
+function restart(){recentTapActions.clear();pendingUnlock=null;clearFeedback();hasProgress=true;root.querySelectorAll('dialog[open]').forEach(d=>d.close());state=initialState();player=initialPlayer();panel=null;pendingBuy=null;decor={active:false,draft:null,selected:null};target=null;lastInteract=-Infinity;loadBlocked=false;ui('load-error').hidden=true;clearInput();lastFrame=performance.now();resize();finish('Fresh start. Coins, crops, furniture and room layout have been reset.');canvas.focus({preventScroll:true});}
 // 输入边沿触发；失焦、面板、切场景、重开均清空旧输入。
-root.addEventListener('keydown',e=>{if(paused()||e.target!==canvas)return;if(keyDirections[e.code]){e.preventDefault();if(e.repeat&&!keys.has(e.code))return;keys.add(e.code);}else if(e.code==='KeyE'){e.preventDefault();if(!e.repeat&&!keys.has('KeyE')){keys.add('KeyE');interact();}}});window.addEventListener('keyup',e=>keys.delete(e.code));
-let pointerStart=null;canvas.addEventListener('pointerdown',e=>{canvas.focus({preventScroll:true});pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};});canvas.addEventListener('pointerup',e=>{if(pointerStart?.id===e.pointerId&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)<10)floorTap(e.clientX,e.clientY);pointerStart=null;});canvas.addEventListener('pointercancel',()=>pointerStart=null);
-root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))clearInput();});window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{clearInput();lastFrame=performance.now();if(document.hidden&&dirtyPosition)saveGame();});window.addEventListener('pagehide',()=>{if(dirtyPosition)saveGame();});
-root.querySelectorAll('[data-dir]').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();if(paused())return;b.setPointerCapture(e.pointerId);touches.set(e.pointerId,b.dataset.dir);b.dataset.down='true';});const release=e=>{touches.delete(e.pointerId);b.dataset.down=String([...touches.values()].includes(b.dataset.dir));};b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);});
-action('interact').addEventListener('pointerdown',e=>{e.preventDefault();if(e.button!==0)return;action('interact').setPointerCapture(e.pointerId);interact();});action('interact').addEventListener('click',e=>{if(e.detail===0)interact();});
+root.addEventListener('keydown',e=>{if(paused()||e.target!==canvas)return;if(keyDirections[e.code]){cancelNavigation();e.preventDefault();if(e.repeat&&!keys.has(e.code))return;keys.add(e.code);}else if(e.code==='KeyE'){e.preventDefault();if(!e.repeat&&!keys.has('KeyE')){keys.add('KeyE');interact();}}});window.addEventListener('keyup',e=>keys.delete(e.code));
+// 点触只在未滑动的 pointerup 执行；页面滑动、取消、多指手势不会变成寻路指令。
+let pointerStart=null;
+canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0){pointerStart=null;cancelNavigation();return;}canvas.focus({preventScroll:true});cancelNavigation();pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY,scroll:scrollY,moved:false};});
+canvas.addEventListener('pointermove',e=>{if(pointerStart?.id===e.pointerId&&Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y)>8)pointerStart.moved=true;});
+canvas.addEventListener('pointerup',e=>{const start=pointerStart;pointerStart=null;if(!start||start.id!==e.pointerId||start.moved||Math.abs(scrollY-start.scroll)>2||Math.hypot(e.clientX-start.x,e.clientY-start.y)>8)return;if(decor.active)floorTap(e.clientX,e.clientY);else if(touchMode())sceneTap(e.clientX,e.clientY);});
+canvas.addEventListener('pointercancel',()=>{pointerStart=null;cancelNavigation();});
+window.addEventListener('scroll',()=>{if(pointerStart)pointerStart.moved=true;},{passive:true});
+root.addEventListener('pointerdown',e=>{if(e.target!==canvas)cancelNavigation();},{capture:true,passive:true});
+root.addEventListener('focusout',e=>{if(e.target===canvas||!root.contains(e.relatedTarget))clearInput();});window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',()=>{clearInput();pointerStart=null;lastFrame=performance.now();if(document.hidden&&dirtyPosition)saveGame();});window.addEventListener('pagehide',()=>{if(dirtyPosition)saveGame();});
 action('starter').addEventListener('click',claimStarterFunds);action('restart').addEventListener('click',requestNewGame);action('reset-save').addEventListener('click',requestNewGame);action('cancel-restart').addEventListener('click',cancelNewGame);action('confirm-restart').addEventListener('click',confirmNewGame);action('close-facility').addEventListener('click',closeFacility);action('continue').addEventListener('click',()=>{ui('goal-dialog').close();clearInput();canvas.focus({preventScroll:true});});
 action('sell-tab').addEventListener('click',()=>{clearFeedback();marketTab='sell';renderPanels();});action('buy-tab').addEventListener('click',()=>{clearFeedback();marketTab='buy';renderPanels();});action('cancel-buy').addEventListener('click',()=>{pendingBuy=null;ui('buy-dialog').close();});action('confirm-buy').addEventListener('click',confirmBuy);
 action('decorate').addEventListener('click',beginDecorating);action('confirm-place').addEventListener('click',confirmPlacement);action('cancel-place').addEventListener('click',cancelDraft);action('move-furniture').addEventListener('click',beginMove);action('return-furniture').addEventListener('click',returnFurniture);action('done-decorating').addEventListener('click',endDecorating);
@@ -829,13 +855,13 @@ function draw(now){
   entities=visible.filter(f=>FURNITURE[f.type].solid).map(f=>({y:furnitureRect(f).y+furnitureRect(f).h,draw:()=>drawFurniture(f)}));
  }
  const seat=player.seated&&state.furniture.find(f=>f.id===player.seated),seatRect=seat&&furnitureRect(seat);
- entities.push({y:seatRect?seatRect.y+seatRect.h+.1:player.y,draw:drawFarmer});entities.sort((a,b)=>a.y-b.y).forEach(e=>e.draw());drawGuideHighlight();drawWorldEffects();
+ entities.push({y:seatRect?seatRect.y+seatRect.h+.1:player.y,draw:drawFarmer});entities.sort((a,b)=>a.y-b.y).forEach(e=>e.draw());drawGuideHighlight();drawNavigation();drawWorldEffects();
  if(state.scene==='home'){
   const selected=state.furniture.find(f=>f.id===(decor.selected||target?.id));if(selected&&placed(selected))furnitureHighlight(selected,'#fff0a3');
   if(decor.draft&&decor.draft.gx!==null){const f=state.furniture.find(f=>f.id===decor.draft.id),preview={...f,gx:decor.draft.gx,gy:decor.draft.gy};ctx.save();ctx.globalAlpha=.6;drawFurniture(preview);ctx.restore();const r=furnitureRect(preview),p=project(r.x,r.y);rect(p.x,p.y,r.w,r.h*MAP.projection,draftError()?'#c5484870':'#4bba6670');furnitureHighlight(preview,draftError()?'#a42d28':'#247643');}
  }
 }
-function frame(time){if(screen!=='game'){lastFrame=time;requestAnimationFrame(frame);return;}const dt=Math.min(.05,Math.max(0,(time-lastFrame)/1000));lastFrame=time;const[dx,dy]=readInput();movePlayer(dt,dx,dy);target=paused()?null:selectTarget();const text=decor.active?(decor.draft?draftError()||'Valid position · confirm to place':'Choose furniture below, or tap an item to edit'):paused()?'Walking paused · close the panel to continue':targetText(target);if(ui('prompt').textContent!==text)ui('prompt').textContent=text;action('interact').disabled=paused()||(!target&&!player.seated);updateJourney();draw(Date.now());requestAnimationFrame(frame);}
+function frame(time){if(screen!=='game'){lastFrame=time;requestAnimationFrame(frame);return;}const dt=Math.min(.05,Math.max(0,(time-lastFrame)/1000));lastFrame=time;const[dx,dy]=readInput();if(dx||dy){cancelNavigation();movePlayer(dt,dx,dy);}else if(navigation)followRoute(dt);else player.moving=false;target=paused()?null:navigation?.objectId?interactionObjects().find(o=>o.id===navigation.objectId)||null:selectTarget();const text=decor.active?(decor.draft?draftError()||'Valid position · confirm to place':'Choose furniture below, or tap an item to edit'):paused()?'Walking paused · close the panel to continue':targetText(target);if(ui('prompt').textContent!==text)ui('prompt').textContent=text;if(messageUntil&&performance.now()>=messageUntil){ui('message').hidden=true;ui('scene-wrap').classList.remove('has-message');messageUntil=0;}updateJourney();draw(Date.now());requestAnimationFrame(frame);}
 // 关键操作立即保存；人物位置最多每三秒保存一次，不在每帧写入。
 // 引导记录真实操作事件；已有资源也能承接后续步骤，不发放任何奖励。
 function touchMode(){return matchMedia('(pointer: coarse)').matches||matchMedia('(max-width:700px)').matches;}
@@ -857,9 +883,9 @@ function earningGuide(prefix){
  return{text:prefix+(state.coins<5?' Use Get starter funds below, then grow and sell Wheat.':' Choose Wheat, plant, harvest and sell to earn more.'),target:o?.id};
 }
 function guidePlan(){
- const t=state.tutorial,key=touchMode()?'tap Interact':'press E',walk=touchMode()?'Hold a direction button':'Use WASD / arrows';
+ const t=state.tutorial,key=touchMode()?'tap the crop':'press E',walk=touchMode()?'Tap a walkable path':'Use WASD / arrows';
  if(!t.active)return null;
- if(t.bought){if(!state.furniture.some(f=>f.type==='plant'))return{step:5,...earningGuide('Buy a Small Plant at Market to continue.')};return{step:6,text:state.scene==='home'?'Use Decorate → Small Plant, tap the floor, then Confirm place. Only a placed plant completes the guide.':`Walk to your house door and ${key}. Then Decorate and place your Small Plant.`,target:state.scene==='home'?null:door.id};}
+ if(t.bought){if(!state.furniture.some(f=>f.type==='plant'))return{step:5,...earningGuide('Buy a Small Plant at Market to continue.')};return{step:6,text:state.scene==='home'?'Use Menu → Decorate home → Small Plant, tap the floor, then Confirm place. Only a placed plant completes the guide.':`Walk to your house door and ${key}. Then Decorate and place your Small Plant.`,target:state.scene==='home'?null:door.id};}
  if(t.sold){if(state.coins<20)return{step:5,...earningGuide(`Small Plant needs 20 coins including the planting reserve. Earn ${20-state.coins} more.`)};return{step:5,text:state.scene==='home'?`Leave home, then visit Market → Buy furniture → Small Plant (15 coins).`:'At Market choose Buy furniture → Small Plant → confirm. Keep 5 coins for planting.',target:state.scene==='home'?exit.id:'market'};}
  if(t.harvested){if(hasStock())return{step:4,text:state.scene==='home'?'Leave home, then sell your stored crops at Market.':'Walk to Market → Sell crops. Choose Sell 1 or Sell all to earn coins.',target:state.scene==='home'?exit.id:'market'};return{step:4,...earningGuide('No crops in Storage now. Grow another crop, harvest, then sell.')};}
  if(t.planted){const wheat=state.plots.findIndex(p=>p.crop==='wheat');if(wheat>=0){const p=state.plots[wheat];return{step:3,text:state.scene==='home'?'Return to the farm to tend your Wheat.':statusOf(p)==='ready'?`Face your Wheat and ${key} to harvest into Storage. No coins yet.`:'Wait for Wheat to mature. Then harvest into Storage; selling is a separate action.',target:state.scene==='home'?exit.id:fields[wheat].id};}return{step:3,...earningGuide('Grow Wheat again and harvest it into Storage.')};}
@@ -869,10 +895,10 @@ function guidePlan(){
  return{step:t.reached?2:1,text:t.reached?`Choose Wheat in the seed controls. Face the highlighted plot and ${key} to plant (5 coins).`:`${walk} to the highlighted empty plot. Face it to see the interaction prompt.`,target:fields[empty].id};
 }
 let lastJourneyText='';
-function renderJourney(){const plan=guidePlan();ui('tutorial').hidden=!plan;if(!plan)return;ui('tutorial-title').textContent=`FIRST FARM · ${plan.step} / 6`;if(lastJourneyText!==plan.text){ui('tutorial-text').textContent=plan.text;lastJourneyText=plan.text;}}
+function renderJourney(){const plan=guidePlan();ui('tutorial').hidden=!plan;if(!plan)return;ui('tutorial-title').textContent=`Guide · ${plan.step}/6 · ${['Choose a plot','Plant Wheat','Harvest Wheat','Visit Market','Buy a plant','Decorate home'][plan.step-1]}`;let text=plan.text;if(touchMode()){text=text.replace('Face your Wheat and tap the crop','Tap your Wheat').replace('Choose Wheat in the seed controls. Face the highlighted plot and tap the crop to plant (5 coins).','Choose Wheat using the crop selector, then tap the highlighted plot to walk over and plant (5 coins).').replace('Tap a walkable path to the highlighted empty plot. Face it to see the interaction prompt.','Tap the highlighted empty plot. Your farmer will walk to it and plant Wheat.').replace('Walk to your house door and tap the crop.','Tap your house door.');}if(lastJourneyText!==text){ui('tutorial-text').textContent=text;lastJourneyText=text;}}
 function updateJourney(){
  const t=state.tutorial;if(!t.active)return;
- if(!t.reached&&state.scene==='farm'&&target?.kind==='plot'&&statusOf(state.plots[target.index])==='empty'){t.reached=true;saveGame();}
+ if(!t.reached&&state.scene==='farm'&&target?.kind==='plot'&&canReach(target)&&statusOf(state.plots[target.index])==='empty'){t.reached=true;saveGame();}
  renderJourney();
 }
 action('skip-guide').addEventListener('click',()=>{state.tutorial.active=false;state.tutorial.skipped=true;finish('Guide skipped. Keep farming at your own pace. View it again from Help.');});
@@ -890,7 +916,7 @@ function renderWish(){
 ui('wish').addEventListener('toggle',()=>{if(!state.wish||screen!=='game')return;const collapsed=!ui('wish').open;if(collapsed!==state.wish.collapsed){state.wish.collapsed=collapsed;saveGame();}});
 action('cancel-wish').addEventListener('click',()=>{state.wish=null;renderWish();renderPanels();saveGame();});
 action('change-wish').addEventListener('click',()=>{if(state.scene==='farm'&&canReach(facilities[2])){openFacility(facilities[2]);marketTab='buy';renderPanels();}else message('Walk to Market, open Buy furniture, and choose Set as goal.');});
-function clearFeedback(){effects=[];saleUntil=0;ui('sale-feedback').hidden=true;ui('sale-feedback').textContent='';ui('coins').classList.remove('coin-pop');}
+function clearFeedback(){effects=[];saleUntil=0;messageUntil=0;ui('message').hidden=true;ui('scene-wrap').classList.remove('has-message');ui('sale-feedback').hidden=true;ui('sale-feedback').textContent='';ui('coins').classList.remove('coin-pop');}
 function addEffect(kind,o,text,crop){if(state.scene!=='farm')return;effects.push({kind,x:o.x,y:o.y,text,crop,start:performance.now()});effects=effects.slice(-5);}
 function pulseCoins(){const el=ui('coins');el.classList.remove('coin-pop');void el.offsetWidth;el.classList.add('coin-pop');}
 function saleFeedback(text){ui('sale-feedback').textContent=text;ui('sale-feedback').hidden=false;ui('sale-feedback').classList.remove('sale-pop');void ui('sale-feedback').offsetWidth;ui('sale-feedback').classList.add('sale-pop');saleUntil=performance.now()+950;pulseCoins();}
@@ -909,6 +935,97 @@ function drawWorldEffects(){
  if(!reducedMotion.matches){const c=canvas.getBoundingClientRect(),stock=ui('stock').getBoundingClientRect(),dpr=canvas.width/view.w;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);
   for(const e of effects.filter(e=>e.kind==='harvest')){const t=Math.min(1,(now-e.start)/750),ease=1-(1-t)**2,p=project(e.x,e.y),sx=(p.x-view.x)*view.scale,sy=(p.y-view.y)*view.scale-22,x=sx+(stock.x-c.x+stock.width/2-sx)*ease,y=sy+(stock.y-c.y+stock.height/2-sy)*ease;ctx.globalAlpha=1-t*.8;ctx.save();ctx.translate(x,y);ctx.scale(.55,.55);drawCrop(e.crop,0,0);ctx.restore();}ctx.restore();}
  if(saleUntil&&now>=saleUntil){ui('sale-feedback').hidden=true;saleUntil=0;}
+}
+
+// 点触寻路仅保存运行时意图；不把路线或待执行操作写入旧存档。
+function cancelNavigation(){navigation=null;tapMarker=null;player.moving=false;}
+function walkSegment(a,b){const distance=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(distance/3));for(let i=0;i<=n;i++)if(!canStand(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n))return false;return true;}
+function reachFrom(o,x,y){const r=rectOf(o),p={x:Math.max(r.x,Math.min(x,r.x+r.w)),y:Math.max(r.y,Math.min(y,r.y+r.h))},distance=Math.hypot(p.x-x,p.y-y);if(distance>CONFIG.reach)return false;const n=Math.max(1,Math.ceil(distance/3));for(let i=1;i<n;i++){const xx=x+(p.x-x)*i/n,yy=y+(p.y-y)*i/n;if(colliders().some(c=>c.id!==o.id&&intersects(xx,yy,c,2)))return false;}return true;}
+class RouteHeap{
+ constructor(){this.a=[];}
+ push(item){const a=this.a;a.push(item);let i=a.length-1;while(i){const parent=(i-1)>>1;if(a[parent].f<=item.f)break;a[i]=a[parent];i=parent;}a[i]=item;}
+ pop(){const a=this.a,first=a[0],last=a.pop();if(a.length){let i=0;while(true){let child=i*2+1;if(child>=a.length)break;if(child+1<a.length&&a[child+1].f<a[child].f)child++;if(a[child].f>=last.f)break;a[i]=a[child];i=child;}a[i]=last;}return first;}
+ get length(){return this.a.length;}
+}
+// A* 八方向网格，逐段检测脚底碰撞；对角线不能从障碍拐角穿过。
+function planRoute(point,object=null){
+ const step=12,bounds=state.scene==='farm'?{x:38,y:55,right:922,bottom:675}:{x:ROOM.x+CONFIG.radius,y:ROOM.y+CONFIG.radius,right:ROOM.x+ROOM.cols*40-CONFIG.radius,bottom:ROOM.y+ROOM.rows*40-CONFIG.radius};
+ const cols=Math.floor((bounds.right-bounds.x)/step)+1,rows=Math.floor((bounds.bottom-bounds.y)/step)+1,total=cols*rows,walkable=new Uint8Array(total),goals=new Uint8Array(total);
+ const position=id=>({x:bounds.x+(id%cols)*step,y:bounds.y+Math.floor(id/cols)*step});
+ let start=-1,startDistance=Infinity,goalCount=0;const r=object?rectOf(object):null;
+ for(let id=0;id<total;id++){const p=position(id);if(!canStand(p.x,p.y))continue;walkable[id]=1;
+  const d=Math.hypot(p.x-player.x,p.y-player.y);if(d<startDistance&&d<=32&&walkSegment(player,p)){start=id;startDistance=d;}
+  const nearObject=object&&p.x>=r.x-CONFIG.reach&&p.x<=r.x+r.w+CONFIG.reach&&p.y>=r.y-CONFIG.reach&&p.y<=r.y+r.h+CONFIG.reach;
+  if(object?nearObject&&reachFrom(object,p.x,p.y):Math.hypot(p.x-point.x,p.y-point.y)<=24&&walkSegment(p,point)){goals[id]=1;goalCount++;}
+ }
+ if(start<0||!goalCount)return null;
+ const heuristic=id=>{const p=position(id);if(!object)return Math.hypot(p.x-point.x,p.y-point.y);const dx=Math.max(r.x-p.x,0,p.x-r.x-r.w),dy=Math.max(r.y-p.y,0,p.y-r.y-r.h);return Math.max(0,Math.hypot(dx,dy)-CONFIG.reach);};
+ const cost=new Float64Array(total).fill(Infinity),parent=new Int32Array(total).fill(-1),closed=new Uint8Array(total),open=new RouteHeap();cost[start]=startDistance;open.push({id:start,f:startDistance+heuristic(start)});let end=-1;
+ while(open.length){const current=open.pop().id;if(closed[current])continue;closed[current]=1;if(goals[current]){end=current;break;}const x=current%cols,y=Math.floor(current/cols),from=position(current);
+  for(const[dx,dy]of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const xx=x+dx,yy=y+dy;if(xx<0||xx>=cols||yy<0||yy>=rows)continue;const next=yy*cols+xx;if(!walkable[next]||closed[next])continue;if(dx&&dy&&(!walkable[y*cols+xx]||!walkable[yy*cols+x]))continue;const to=position(next);if(!walkSegment(from,to))continue;const newCost=cost[current]+step*(dx&&dy?Math.SQRT2:1);if(newCost<cost[next]){cost[next]=newCost;parent[next]=current;open.push({id:next,f:newCost+heuristic(next)});}}
+ }
+ if(end<0)return null;const raw=[];for(let id=end;id>=0;id=parent[id])raw.push(position(id));raw.reverse();if(!object)raw.push(point);
+ // 只合并无遮挡的直线段，避免网格折线抖动，不更改实际移动速度。
+ const route=[];let anchor={x:player.x,y:player.y},i=0;while(i<raw.length){let j=raw.length-1;while(j>i&&!walkSegment(anchor,raw[j]))j--;route.push(raw[j]);anchor=raw[j];i=j+1;}return route;
+}
+function canvasPoint(clientX,clientY){camera();const r=canvas.getBoundingClientRect(),x=(clientX-r.left)/view.scale+view.x,y=(clientY-r.top)/view.scale+view.y;return{x,y,world:{x,y:(y-MAP.offsetY)/MAP.projection}};}
+// 使用与绘制一致的投影轮廓命中建筑、作物和田块，而不是给土地叠加网页按钮。
+function hitSceneObject(p){
+ if(state.scene==='farm'){
+  const hits=[];for(const o of facilities){const q=project(o.x,o.y),base=q.y+o.h*MAP.projection/2,top=o.kind==='market'?base-76:q.y-o.h*MAP.projection/2-104;if(p.x>=q.x-o.w/2-12&&p.x<=q.x+o.w/2+12&&p.y>=top&&p.y<=base+3)hits.push({o:o.kind==='home'?door:o,depth:o.y});}
+  const entry=rectOf(door),entryTop=project(entry.x,entry.y);if(p.x>=entry.x-5&&p.x<=entry.x+entry.w+5&&p.y>=entryTop.y-8&&p.y<=entryTop.y+entry.h*MAP.projection+6)hits.push({o:door,depth:door.y});
+  for(const o of fields){const q=project(o.x,o.y),r=rectOf(o),top=project(r.x,r.y);const soil=p.x>=r.x&&p.x<=r.x+r.w&&p.y>=top.y&&p.y<=top.y+r.h*MAP.projection+8;const crop=state.plots[o.index].crop&&Math.abs(p.x-q.x)<=17&&p.y>=q.y-39&&p.y<=q.y+10;if(soil||crop)hits.push({o,depth:o.y});}
+  return hits.sort((a,b)=>b.depth-a.depth)[0]?.o||null;
+ }
+ return interactionObjects().filter(o=>{const r=rectOf(o),q=project(r.x,r.y);return p.x>=r.x&&p.x<=r.x+r.w&&p.y>=q.y-8&&p.y<=q.y+r.h*MAP.projection+8;}).sort((a,b)=>b.y-a.y)[0]||null;
+}
+function sceneTap(clientX,clientY){if(paused())return;const p=canvasPoint(clientX,clientY),object=hitSceneObject(p);beginRoute(p.world,object);}
+function beginRoute(point,object=null){
+ cancelNavigation();if(paused())return false;if(player.seated)standUp();
+ const order={scene:state.scene,objectId:object?.id||null,points:[],intent:null};
+ if(object?.kind==='plot'){const plot=state.plots[object.index];if(performance.now()-(recentTapActions.get(object.id)||-Infinity)<700){message('Already handled. Tap another plot or wait a moment.');return false;}order.intent={status:statusOf(plot),crop:plot.crop,readyAt:plot.readyAt,selected:state.selected};}
+ if(!object&&!canStand(point.x,point.y)){message('Choose a clear path.');return false;}
+ const route=planRoute(point,object);if(!route){message('No clear path to that spot. Try another approach.','error');return false;}
+ order.points=route;navigation=order;const last=route[route.length-1];tapMarker={x:last.x,y:last.y,until:performance.now()+950};return true;
+}
+function followRoute(dt){
+ if(!navigation)return;if(paused()||navigation.scene!==state.scene){cancelNavigation();return;}let remaining=dt;
+ while(navigation&&navigation.points.length&&remaining>0){const next=navigation.points[0],dx=next.x-player.x,dy=next.y-player.y,distance=Math.hypot(dx,dy);if(distance<.1){navigation.points.shift();continue;}if(!walkSegment(player,next)){cancelNavigation();message('The path changed. Tap a clear spot again.','error');return;}const part=Math.min(remaining,distance/CONFIG.speed),x=player.x,y=player.y;movePlayer(part,dx,dy);remaining-=part;if(Math.hypot(player.x-x,player.y-y)<CONFIG.speed*part*.5){cancelNavigation();message('No clear path. Tap another spot.','error');return;}if(distance<=CONFIG.speed*part+.1)navigation.points.shift();}
+ if(navigation&&!navigation.points.length){const order=navigation;navigation=null;player.moving=false;tapMarker={x:player.x,y:player.y,until:performance.now()+550};completeRoute(order);}
+}
+function completeRoute(order){
+ if(paused()||state.scene!==order.scene||!order.objectId)return;const o=interactionObjects().find(o=>o.id===order.objectId);if(!o||!canReach(o)){message('Move closer and tap again.','error');return;}
+ const dx=o.x-player.x,dy=o.y-player.y;player.face=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+ if(o.kind==='plot'){
+  const p=state.plots[o.index],intent=order.intent,now=statusOf(p);
+  // 固定点击意图，状态变了只提示，不把过期的收获指令变成播种或第二次入库。
+  if(!intent||intent.crop!==p.crop||intent.readyAt!==p.readyAt||(intent.status!=='growing'&&intent.status!==now)){message('This plot changed. Tap it again.');return;}
+  if(intent.status==='growing'){message(now==='ready'?`${CROPS[p.crop].name} is ready. Tap again to harvest.`:`${CROPS[p.crop].name}: ${Math.max(1,Math.ceil((p.readyAt-Date.now())/1000))}s left.`);return;}
+  if(intent.status==='locked'){requestUnlock(o.index);return;}
+  if(intent.status==='empty'&&intent.selected!==state.selected){message('Selected crop changed. Tap the plot again.');return;}
+  recentTapActions.set(o.id,performance.now());if(intent.status==='empty')sow(o.index);else if(intent.status==='ready')harvest(o.index);return;
+ }
+ if(o.kind==='home')switchScene('home');else if(o.kind==='exit')switchScene('farm');else if(o.kind==='chair')sit(o.id);else openFacility(o);
+}
+function requestUnlock(id){
+ const o=fields[id];if(paused()||!canReach(o)||state.plots[id].unlocked)return;if(id!==nextLocked()){message('Unlock the next available plot first.','error');return;}
+ ui('unlock-description').textContent=`Unlock this plot for ${CONFIG.unlockCost} coins? Keep ${CONFIG.reserve} coins for planting. Current balance: ${state.coins} coins.`;action('confirm-unlock').disabled=state.coins<CONFIG.unlockCost+CONFIG.reserve;showDialog('unlock-dialog');pendingUnlock={id,scene:state.scene};
+}
+function renderBackpack(){const holder=ui('backpack-content');holder.innerHTML='<h3>Crop Storage</h3><div class="pack-list">'+Object.entries(CROPS).map(([id,c])=>`<div class="pack-row">${cropArt(id)}<span>${c.name}</span><strong>× ${state.storage[id]}</strong></div>`).join('')+'</div><h3>Furniture bag · not placed</h3><div class="pack-list">'+Object.entries(FURNITURE).map(([type,f])=>`<div class="pack-row">${icon(type)}<span>${f.name}</span><strong>× ${state.furniture.filter(i=>i.type===type&&!placed(i)).length}</strong></div>`).join('')+'</div><p>Sell crops at the Market. Arrange furniture inside your home.</p>';}
+function closeSimpleDialog(name){ui(name).close();clearInput();canvas.focus({preventScroll:true});}
+action('choose-crop').addEventListener('click',()=>showDialog('crop-dialog'));
+action('open-backpack').addEventListener('click',()=>{renderBackpack();showDialog('backpack-dialog');});
+action('open-menu').addEventListener('click',()=>showDialog('menu-dialog'));
+for(const[name,button]of[['crop-dialog','close-crops'],['backpack-dialog','close-backpack'],['menu-dialog','close-menu']]){action(button).addEventListener('click',()=>closeSimpleDialog(name));ui(name).addEventListener('cancel',e=>{e.preventDefault();closeSimpleDialog(name);});}
+for(const name of ['game-help','return-title','restart','decorate'])action(name).addEventListener('click',()=>ui('menu-dialog').close(),{capture:true});
+action('cancel-unlock').addEventListener('click',()=>{pendingUnlock=null;closeSimpleDialog('unlock-dialog');});
+action('confirm-unlock').addEventListener('click',()=>{const pending=pendingUnlock;pendingUnlock=null;if(!pending||!ui('unlock-dialog').open)return;ui('unlock-dialog').close();clearInput();if(state.scene===pending.scene&&state.scene==='farm'&&canReach(fields[pending.id]))unlock(pending.id);else message('Move close to the plot and try again.','error');canvas.focus({preventScroll:true});});
+ui('unlock-dialog').addEventListener('cancel',e=>{e.preventDefault();pendingUnlock=null;closeSimpleDialog('unlock-dialog');});
+ui('unlock-dialog').addEventListener('close',()=>{if(!ui('unlock-dialog').open)pendingUnlock=null;});
+// 高亮与落点纯展示，绝不在动画回调中执行经营操作。
+function drawNavigation(){
+ if(navigation?.objectId){const o=interactionObjects().find(o=>o.id===navigation.objectId);if(o){const r=rectOf(o),p=project(r.x,r.y);ctx.save();ctx.strokeStyle='#fff3ac';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.strokeRect(p.x-4,p.y-4,r.w+8,r.h*MAP.projection+8);ctx.restore();}}
+ if(!tapMarker)return;const left=tapMarker.until-performance.now();if(left<=0){tapMarker=null;return;}const p=project(tapMarker.x,tapMarker.y);ctx.save();ctx.globalAlpha=Math.min(1,left/250);ctx.strokeStyle='#fff9cf';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(p.x,p.y,10,5,0,0,Math.PI*2);ctx.stroke();rect(p.x-2,p.y-2,4,4,'#486d42');ctx.restore();
 }
 
 const loaded=loadGame();renderUI();renderTitle();
